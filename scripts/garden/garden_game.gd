@@ -122,6 +122,22 @@ var hud: CanvasLayer
 var fade_layer: CanvasLayer
 var fade_rect: ColorRect
 
+# --- Responsive viewport & camera ---
+var viewport_size: Vector2 = Vector2(1280, 720)
+var camera_zoom: float = 1.0
+var is_mobile: bool = false
+var is_touch_device: bool = false
+var orientation_overlay: Control
+
+# --- Touch controls ---
+var touch_joystick: Control
+var joystick_knob: Control
+var joystick_center: Vector2 = Vector2.ZERO
+var joystick_active: bool = false
+var joystick_direction: Vector2 = Vector2.ZERO
+var touch_action_buttons: Array[Control] = []
+var touch_enabled: bool = false
+
 var nearest_object: Dictionary = {}
 var memory_titles := {
 	"photograph": "A faded photograph of Grandpa and neighbors",
@@ -905,6 +921,25 @@ func _ready() -> void:
 	GameState.chapter_changed.connect(_on_chapter_changed)
 	GameState.location_change_requested.connect(_on_location_change_requested)
 
+	# --- Detect mobile / touch device ---
+	_viewport_size = get_viewport().size
+	is_mobile = _viewport_size.x <= 960 or _viewport_size.y <= 600
+	is_touch_device = Input.touchscreen_available or OS.has_touchscreen_ui()
+	_touch_enabled = is_mobile and is_touch_device
+
+	# --- Responsive camera zoom ---
+	var screen_ratio := _viewport_size.x / _viewport_size.y
+	var base_ratio := 1280.0 / 720.0
+	if screen_ratio > base_ratio:
+		_camera_zoom = base_ratio / screen_ratio
+	else:
+		_camera_zoom = 1.0
+	if _touch_enabled:
+		_camera_zoom *= 0.85  # Slightly more zoom out on touch devices
+	_player_zoom_update()
+
+	get_viewport().size_changed.connect(_on_viewport_resized)
+
 	if GameState.current_location != "garden" and INTERIOR_SCENES.has(GameState.current_location):
 		_enter_building_immediate(GameState.current_location, GameState.player_position)
 	else:
@@ -914,6 +949,10 @@ func _ready() -> void:
 		AudioManager.play_music("festival" if GameState.chapter_index >= 7 else "garden")
 
 	_refresh_world()
+
+	if _touch_enabled:
+		_setup_touch_controls()
+		_setup_orientation_overlay()
 
 	if GameState.is_new_game_launch:
 		GameState.is_new_game_launch = false
@@ -933,6 +972,200 @@ func _build_fade_overlay() -> void:
 	fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fade_layer.add_child(fade_rect)
+
+func _player_zoom_update() -> void:
+	if is_instance_valid(player):
+		var cam := player.get_node_or_null("Camera2D")
+		if is_instance_valid(cam):
+			cam.zoom = Vector2(_camera_zoom, _camera_zoom)
+			cam.offset = Vector2(_viewport_size.x * 0.5 / _camera_zoom, _viewport_size.y * 0.5 / _camera_zoom)
+
+func _on_viewport_resized() -> void:
+	_viewport_size = get_viewport().size
+	var screen_ratio := _viewport_size.x / _viewport_size.y
+	var base_ratio := 1280.0 / 720.0
+	if screen_ratio > base_ratio:
+		_camera_zoom = base_ratio / screen_ratio
+	else:
+		_camera_zoom = 1.0
+	if _touch_enabled:
+		_camera_zoom *= 0.85
+	_player_zoom_update()
+	_is_landscape := _viewport_size.x > _viewport_size.y
+	_update_orientation_overlay_visibility()
+
+func _request_landscape_orientation() -> void:
+	if not _touch_enabled:
+		return
+	# Request landscape via JavaScript Screen Orientation API (Web only)
+	if OS.has_feature("web"):
+		JavaScript.eval('''
+			if (typeof screen !== 'undefined' && screen.orientation) {
+				screen.orientation.lock("landscape").catch(function() {});
+			}
+		''')
+
+func _setup_orientation_overlay() -> void:
+	orientation_overlay = Control.new()
+	orientation_overlay.name = "OrientationOverlay"
+	orientation_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	orientation_overlay.visible = false
+	orientation_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(orientation_overlay)
+
+	var container := VBoxContainer.new()
+	container.alignment = Container.ALIGN_CENTER
+	container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	orientation_overlay.add_child(container)
+
+	var icon := Label.new()
+	icon.text = "⟲"
+	icon.add_theme_font_size_override("font_size", 72)
+	icon.add_theme_color_override("font_color", Color("#d4c5a8"))
+	container.add_child(icon)
+
+	var msg := Label.new()
+	msg.text = "Please rotate your device to landscape"
+	msg.add_theme_font_size_override("font_size", 20)
+	msg.add_theme_color_override("font_color", Color("#ffffff"))
+	msg.add_theme_font_size_override("font_size", 20)
+	container.add_child(msg)
+
+	var sub := Label.new()
+	sub.text = "Landscape mode is required to play Garden of Memories"
+	sub.add_theme_font_size_override("font_size", 14)
+	sub.add_theme_color_override("font_color", Color("#aaaaaa"))
+	container.add_child(sub)
+
+	_update_orientation_overlay_visibility()
+
+func _update_orientation_overlay_visibility() -> void:
+	if not is_instance_valid(orientation_overlay):
+		return
+	var is_landscape := _viewport_size.x > _viewport_size.y
+	if _touch_enabled and not is_landscape:
+		orientation_overlay.visible = true
+	else:
+		orientation_overlay.visible = false
+
+func _setup_touch_controls() -> void:
+	_request_landscape_orientation()
+
+	var ui_layer := CanvasLayer.new()
+	ui_layer.layer = 60
+	add_child(ui_layer)
+
+	var touch_container := Control.new()
+	touch_container.name = "TouchControls"
+	touch_container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	touch_container.mouse_filter = Control.MOUSE_FILTER_PASS
+	ui_layer.add_child(touch_container)
+
+	# --- Left side: Virtual joystick ---
+	var joystick_bg := Control.new()
+	joystick_bg.name = "JoystickBG"
+	joystick_bg.size = Vector2(140, 140)
+	joystick_bg.position = Vector2(70, _viewport_size.y - 70 - 140)
+	joystick_bg.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	# Semi-transparent dark background
+	joystick_bg.modulate = Color(0, 0, 0, 0.4)
+	touch_container.add_child(joystick_bg)
+
+	var joystick := Control.new()
+	joystick.name = "Joystick"
+	joystick.size = Vector2(140, 140)
+	joystick.position = Vector2(70, _viewport_size.y - 70 - 140)
+	joystick.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	touch_joystick = joystick
+	touch_container.add_child(joystick)
+
+	var knob := Control.new()
+	knob.name = "JoystickKnob"
+	knob.size = Vector2(60, 60)
+	knob.position = Vector2(40, 40)
+	knob.modulate = Color(1, 1, 1, 0.6)
+	touch_joystick.add_child(knob)
+	joystick_knob = knob
+
+	joystick_center = Vector2(70, 70)
+
+	# --- Right side: Action buttons ---
+	var btn_size := 70.0
+	var btn_margin := 25.0
+
+	# Interact button
+	var interact_btn := _make_touch_button("E", Vector2(_viewport_size.x - btn_margin - btn_size, _viewport_size.y - btn_margin - btn_size - 100))
+	touch_container.add_child(interact_btn)
+	touch_action_buttons.append(interact_btn)
+
+	# Tool/Action button (secondary)
+	var action_btn := _make_touch_button("A", Vector2(_viewport_size.x - btn_margin - btn_size, _viewport_size.y - btn_margin - btn_size))
+	touch_container.add_child(action_btn)
+	touch_action_buttons.append(action_btn)
+
+	# Connect touch input
+	_setup_touch_input(touch_container)
+
+func _make_touch_button(label: String, pos: Vector2) -> Control:
+	var btn := Control.new()
+	btn.size = Vector2(70, 70)
+	btn.position = pos
+	btn.modulate = Color(1, 1, 1, 0.5)
+	btn.mouse_filter = Control.MOUSE_FILTER_STOP
+
+	var label_node := Label.new()
+	label_node.text = label
+	label_node.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	label_node.add_theme_font_size_override("font_size", 24)
+	label_node.add_theme_color_override("font_color", Color(1, 1, 1, 1))
+	label_node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label_node.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	btn.add_child(label_node)
+
+	return btn
+
+func _setup_touch_input(container: Control) -> void:
+	# Store container reference for touch handling
+	pass
+
+func _update_touch_controls(delta: float) -> void:
+	if not _touch_enabled or not is_instance_valid(touch_joystick):
+		return
+
+	var cam := player.get_node_or_null("Camera2D")
+	var cam_zoom := 1.0
+	if is_instance_valid(cam):
+		cam_zoom = cam.zoom.x
+
+	var move_dir := Vector2.ZERO
+
+	if joystick_active and joystick_direction.length() > 0:
+		move_dir = joystick_direction
+		var cam := player.get_node_or_null("Camera2D")
+		if is_instance_valid(cam):
+			# Apply camera zoom to movement
+			pass
+
+	player_movement_input(move_dir)
+
+func player_movement_input(dir: Vector2) -> void:
+	if not is_instance_valid(player):
+		return
+	if dir.length() > 0:
+		dir = dir.normalized()
+		# Store for player._physics_process to use
+		player.movement_locked = false
+	else:
+		player.movement_locked = true
+
+	# Face toward movement direction
+	if dir.length() > 0.01:
+		player.face_toward(player.global_position + dir * 100.0)
+
+	# Set touch direction on player for physics processing
+	if is_instance_valid(player):
+		player.touch_move_direction = dir
 
 func _process(delta: float) -> void:
 	anim_clock += delta
@@ -964,6 +1197,9 @@ func _process(delta: float) -> void:
 		GameState.save_game()
 
 	_update_interaction_hint()
+
+	if _touch_enabled:
+		_update_touch_controls(delta)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_transitioning:
@@ -1019,6 +1255,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				hud.open_map()
 			get_viewport().set_input_as_handled()
 
+	# --- Touch controls ---
+	if _touch_enabled and event is InputEventScreenTouch:
+		_handle_touch_event(event as InputEventScreenTouch)
+		return
+	if _touch_enabled and event is InputEventScreenDrag:
+		_handle_touch_drag(event as InputEventScreenDrag)
+		return
+
 func _interact_at_world_click(click_pos: Vector2) -> void:
 	if is_transitioning or is_refilling_creek:
 		return
@@ -1030,6 +1274,75 @@ func _interact_at_world_click(click_pos: Vector2) -> void:
 			if player.global_position.distance_to(p_node.global_position) <= 102.0:
 				_use_plot(i, is_gh)
 				return
+	_interact()
+
+func _handle_touch_event(event: InputEventScreenTouch) -> void:
+	if not _touch_enabled:
+		return
+	var pos := event.position
+	var pressed := event.pressed
+
+	# Check joystick area
+	if is_instance_valid(touch_joystick):
+		var joy_global := touch_joystick.global_position
+		var joy_size := touch_joystick.size
+		var in_joystick := pos.x >= joy_global.x and pos.x <= joy_global.x + joy_size.x and pos.y >= joy_global.y and pos.y <= joy_global.y + joy_size.y
+
+		if pressed and in_joystick:
+			joystick_active = true
+			joystick_center = Vector2(joy_global.x + joy_size.x * 0.5, joy_global.y + joy_size.y * 0.5)
+			_update_joystick_knob(pos)
+		elif not pressed and joystick_active:
+			joystick_active = false
+			joystick_direction = Vector2.ZERO
+			_reset_joystick_knob()
+
+	# Check action buttons
+	if pressed:
+		for btn in touch_action_buttons:
+			if is_instance_valid(btn):
+				var btn_global := btn.global_position
+				var btn_size := btn.size
+				if pos.x >= btn_global.x and pos.x <= btn_global.x + btn_size.x and pos.y >= btn_global.y and pos.y <= btn_global.y + btn_size.y:
+					_handle_touch_button(btn)
+					break
+
+func _handle_touch_drag(event: InputEventScreenDrag) -> void:
+	if not _touch_enabled or not joystick_active:
+		return
+	_update_joystick_knob(event.position)
+
+func _update_joystick_knob(pos: Vector2) -> void:
+	if not is_instance_valid(joystick_knob):
+		return
+	var offset := pos - joystick_center
+	var distance := offset.length()
+	var max_distance := 50.0
+	if distance > max_distance:
+		offset = offset.normalized() * max_distance
+	joystick_knob.position = offset + Vector2(-30, -30)
+	joystick_direction = offset / max_distance
+
+func _reset_joystick_knob() -> void:
+	if is_instance_valid(joystick_knob):
+		joystick_knob.position = Vector2(40, 40)
+	joystick_direction = Vector2.ZERO
+
+func _handle_touch_button(btn: Control) -> void:
+	if not is_instance_valid(btn):
+		return
+	var children := btn.get_children()
+	if children.size() > 0:
+		var label := children[0]
+		if label is Label:
+			var txt := label.text
+			if txt == "E":
+				_interact()
+			elif txt == "A":
+				_trigger_primary_action()
+
+func _trigger_primary_action() -> void:
+	# Use equipped tool or interact
 	_interact()
 
 func _build_world() -> void:

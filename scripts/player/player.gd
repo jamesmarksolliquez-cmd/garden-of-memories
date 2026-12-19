@@ -98,6 +98,9 @@ var walk_blend := 0.0
 var walk_direction := Vector2.DOWN
 var facing_name := "front"
 
+# Touch control input (set externally by GardenGame)
+var touch_move_direction: Vector2 = Vector2.ZERO
+
 var action_timer := 0.0
 var action_duration := 0.52
 var action_elapsed := 0.0
@@ -305,6 +308,9 @@ func _physics_process(delta: float) -> void:
 
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var direction := input_dir.normalized() if input_dir.length_squared() > 0.001 else Vector2.ZERO
+	# Combine keyboard and touch input
+	if touch_move_direction.length_squared() > 0.001:
+		direction = touch_move_direction.normalized()
 	var target_velocity := direction * WALK_SPEED
 	var rate := MOVE_ACCELERATION if direction != Vector2.ZERO else MOVE_DECELERATION
 	velocity = velocity.move_toward(target_velocity, rate * delta)

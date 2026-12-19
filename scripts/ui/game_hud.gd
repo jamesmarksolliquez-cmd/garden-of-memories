@@ -39,6 +39,10 @@ var pending_display_mode := "windowed"
 var pending_resolution := "1280x720"
 var pending_vsync := true
 
+# --- Mobile responsive scaling ---
+var ui_scale: float = 1.0
+var is_mobile_ui: bool = false
+
 func _ready() -> void:
 	_build_hud()
 	get_viewport().size_changed.connect(_on_viewport_resized)
@@ -49,6 +53,13 @@ func _ready() -> void:
 	GameState.level_up.connect(_on_level_up)
 	GameState.mission_ready_to_claim.connect(_on_mission_ready)
 	_refresh()
+
+	# --- Mobile responsive UI scaling ---
+	var vs := get_viewport().size
+	is_mobile_ui = vs.x <= 960 or vs.y <= 600
+	if is_mobile_ui:
+		ui_scale = 0.85
+		_apply_mobile_ui_scaling()
 
 func _process(delta: float) -> void:
 	if toast_time > 0.0:
@@ -318,7 +329,9 @@ func _build_hint(root: Control) -> void:
 func _build_touch_controls(root: Control) -> void:
 	touch_pad = Control.new()
 	touch_pad.custom_minimum_size = Vector2(164, 164)
-	touch_pad.visible = OS.has_feature("mobile")
+	# Touch controls are handled by GardenGame's joystick system;
+	# this HUD pad stays hidden to avoid duplicate/overlapping controls.
+	touch_pad.visible = false
 	root.add_child(touch_pad)
 	var grid := GridContainer.new()
 	grid.columns = 3
@@ -336,6 +349,7 @@ func _build_touch_controls(root: Control) -> void:
 	interact.custom_minimum_size = Vector2(54, 54)
 	touch_pad.add_child(interact)
 	_layout_touch_pad(root)
+
 	root.resized.connect(_layout_touch_pad.bind(root))
 
 func _touch_cell(caption: String, action: String) -> Button:
@@ -458,6 +472,17 @@ func _on_viewport_resized() -> void:
 	else:
 		open_inventory()
 	modal_scroll.scroll_vertical = saved_scroll
+
+func _apply_mobile_ui_scaling() -> void:
+	# Scale fonts and button sizes for mobile touch friendliness
+	if not is_instance_valid(quest_box):
+		return
+	# Make mission labels larger on mobile
+	for child in quest_box.get_children():
+		if child is Label:
+			var sz := child.get_theme_font_size_override("font_size")
+			if sz > 0:
+				child.add_theme_font_size_override("font_size", int(sz * 1.15))
 
 func _refresh() -> void:
 	if not is_instance_valid(quest_box):
