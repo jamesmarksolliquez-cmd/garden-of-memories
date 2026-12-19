@@ -137,6 +137,9 @@ var joystick_active: bool = false
 var joystick_direction: Vector2 = Vector2.ZERO
 var touch_action_buttons: Array[Control] = []
 var touch_enabled: bool = false
+var joystick_bg_node: Control
+var interact_btn_node: Control
+var action_btn_node: Control
 
 var nearest_object: Dictionary = {}
 var memory_titles := {
@@ -928,14 +931,15 @@ func _ready() -> void:
 	_touch_enabled = is_mobile and is_touch_device
 
 	# --- Responsive camera zoom ---
-	var screen_ratio := _viewport_size.x / _viewport_size.y
-	var base_ratio := 1280.0 / 720.0
-	if screen_ratio > base_ratio:
-		_camera_zoom = base_ratio / screen_ratio
-	else:
-		_camera_zoom = 1.0
+	# With canvas_items stretch mode, viewport = window size.
+	# Camera zoom scales how much of the world is visible.
+	# Base design: 1280x720 at zoom 1.0.
+	# On smaller screens, reduce zoom to show more of the world.
+	var width_ratio := _viewport_size.x / 1280.0
+	var height_ratio := _viewport_size.y / 720.0
+	_camera_zoom = min(width_ratio, height_ratio, 1.0)
 	if _touch_enabled:
-		_camera_zoom *= 0.85  # Slightly more zoom out on touch devices
+		_camera_zoom = max(_camera_zoom, 0.55)  # Don't zoom out too far on mobile
 	_player_zoom_update()
 
 	get_viewport().size_changed.connect(_on_viewport_resized)
@@ -982,17 +986,15 @@ func _player_zoom_update() -> void:
 
 func _on_viewport_resized() -> void:
 	_viewport_size = get_viewport().size
-	var screen_ratio := _viewport_size.x / _viewport_size.y
-	var base_ratio := 1280.0 / 720.0
-	if screen_ratio > base_ratio:
-		_camera_zoom = base_ratio / screen_ratio
-	else:
-		_camera_zoom = 1.0
+	var width_ratio := _viewport_size.x / 1280.0
+	var height_ratio := _viewport_size.y / 720.0
+	_camera_zoom = min(width_ratio, height_ratio, 1.0)
 	if _touch_enabled:
-		_camera_zoom *= 0.85
+		_camera_zoom = max(_camera_zoom, 0.55)
 	_player_zoom_update()
 	_is_landscape := _viewport_size.x > _viewport_size.y
 	_update_orientation_overlay_visibility()
+	_reposition_touch_controls()
 
 func _request_landscape_orientation() -> void:
 	if not _touch_enabled:
@@ -1010,8 +1012,14 @@ func _setup_orientation_overlay() -> void:
 	orientation_overlay.name = "OrientationOverlay"
 	orientation_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	orientation_overlay.visible = false
-	orientation_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	orientation_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(orientation_overlay)
+
+	# Darkened background behind the overlay message
+	var bg := ColorRect.new()
+	bg.color = Color(0.05, 0.08, 0.06, 0.85)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	orientation_overlay.add_child(bg)
 
 	var container := VBoxContainer.new()
 	container.alignment = Container.ALIGN_CENTER
@@ -1028,7 +1036,6 @@ func _setup_orientation_overlay() -> void:
 	msg.text = "Please rotate your device to landscape"
 	msg.add_theme_font_size_override("font_size", 20)
 	msg.add_theme_color_override("font_color", Color("#ffffff"))
-	msg.add_theme_font_size_override("font_size", 20)
 	container.add_child(msg)
 
 	var sub := Label.new()
@@ -1070,6 +1077,7 @@ func _setup_touch_controls() -> void:
 	# Semi-transparent dark background
 	joystick_bg.modulate = Color(0, 0, 0, 0.4)
 	touch_container.add_child(joystick_bg)
+	joystick_bg_node = joystick_bg
 
 	var joystick := Control.new()
 	joystick.name = "Joystick"
@@ -1097,11 +1105,13 @@ func _setup_touch_controls() -> void:
 	var interact_btn := _make_touch_button("E", Vector2(_viewport_size.x - btn_margin - btn_size, _viewport_size.y - btn_margin - btn_size - 100))
 	touch_container.add_child(interact_btn)
 	touch_action_buttons.append(interact_btn)
+	interact_btn_node = interact_btn
 
 	# Tool/Action button (secondary)
 	var action_btn := _make_touch_button("A", Vector2(_viewport_size.x - btn_margin - btn_size, _viewport_size.y - btn_margin - btn_size))
 	touch_container.add_child(action_btn)
 	touch_action_buttons.append(action_btn)
+	action_btn_node = action_btn
 
 	# Connect touch input
 	_setup_touch_input(touch_container)
@@ -1327,6 +1337,19 @@ func _reset_joystick_knob() -> void:
 	if is_instance_valid(joystick_knob):
 		joystick_knob.position = Vector2(40, 40)
 	joystick_direction = Vector2.ZERO
+
+func _reposition_touch_controls() -> void:
+	if not _touch_enabled:
+		return
+	if is_instance_valid(joystick_bg_node):
+		joystick_bg_node.position = Vector2(70, _viewport_size.y - 70 - 140)
+	if is_instance_valid(touch_joystick):
+		touch_joystick.position = Vector2(70, _viewport_size.y - 70 - 140)
+		joystick_center = Vector2(140, _viewport_size.y - 70 - 70)
+	if is_instance_valid(interact_btn_node):
+		interact_btn_node.position = Vector2(_viewport_size.x - 95, _viewport_size.y - 95 - 100)
+	if is_instance_valid(action_btn_node):
+		action_btn_node.position = Vector2(_viewport_size.x - 95, _viewport_size.y - 95)
 
 func _handle_touch_button(btn: Control) -> void:
 	if not is_instance_valid(btn):
