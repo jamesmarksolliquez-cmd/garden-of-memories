@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <!-- shirt underlayer visible at shoulders / sleeves -->
+ <path d="M11 19 Q13 7 32 7 Q51 7 53 19 L55 49 Q32 55 9 49 Z" fill="#6b9a76" stroke="#3a5742" stroke-width="3.4" stroke-linejoin="round"/>
+ <path d="M14 16 Q22 12 32 12 Q42 12 50 16 L49 26 Q32 21 15 26 Z" fill="#8fb99a" opacity="0.55"/>
+ <!-- collar -->
+ <path d="M23 8 Q32 16 41 8" fill="none" stroke="#3a5742" stroke-width="2.6" stroke-linecap="round"/>
+ <!-- bib -->
+ <path d="M20 18 H44 L47 50 Q32 54 17 50 Z" fill="#e2b873" stroke="#946b35" stroke-width="2.8" stroke-linejoin="round"/>
+ <!-- bib highlight + stitching -->
+ <path d="M23 21 H41 L42 33 Q32 36 22 33 Z" fill="#f2d69c" opacity="0.65"/>
+ <path d="M21 22 L22 47 M43 22 L42 47" stroke="#946b35" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.75"/>
+ <!-- shoulder straps -->
+ <path d="M20 18 L19 9 M44 18 L45 9" stroke="#946b35" stroke-width="4.2" stroke-linecap="round"/>
+ <path d="M20 18 L19 9 M44 18 L45 9" stroke="#e2b873" stroke-width="2.4" stroke-linecap="round"/>
+ <!-- brass buttons -->
+ <circle cx="20.5" cy="20.5" r="1.9" fill="#f0c860" stroke="#8a6a25" stroke-width="1"/>
+ <circle cx="43.5" cy="20.5" r="1.9" fill="#f0c860" stroke="#8a6a25" stroke-width="1"/>
+ <!-- front pocket -->
+ <path d="M25 36 H39 V44.5 Q32 47 25 44.5 Z" fill="#f2d69c" stroke="#946b35" stroke-width="1.9" stroke-linejoin="round"/>
+ <path d="M25 36 H39" stroke="#946b35" stroke-width="1.9" stroke-linecap="round"/>
+ <!-- hem shading -->
+ <path d="M17 48 Q32 52 47 48" fill="none" stroke="#946b35" stroke-width="2" opacity="0.45"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="44" viewBox="0 0 72 44">
+ <path d="M21 27 Q22 8 36 8 Q50 8 51 27 Z" fill="#f0d894" stroke="#a07a42" stroke-width="2.9" stroke-linejoin="round"/>
+ <path d="M24 22 Q36 17 48 22" fill="none" stroke="#fbeab8" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+ <path d="M21 23 Q36 28 51 23" fill="none" stroke="#c47a48" stroke-width="4.4" stroke-linecap="round"/>
+ <!-- back bow -->
+ <path d="M36 24 L30 32 M36 24 L42 32" stroke="#c47a48" stroke-width="3.2" stroke-linecap="round"/>
+ <circle cx="36" cy="25.5" r="2.6" fill="#c47a48" stroke="#a07a42" stroke-width="1.2"/>
+ <ellipse cx="36" cy="28" rx="27" ry="7.2" fill="#f0d894" stroke="#a07a42" stroke-width="2.9"/>
+ <path d="M14 30 Q24 34 36 34.6 Q48 34 58 30" fill="none" stroke="#fbeab8" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+</svg>

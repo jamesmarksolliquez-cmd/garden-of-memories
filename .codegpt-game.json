@@ -1,0 +1,21 @@
+{
+  "name": "My Gardening Games4",
+  "engine": "godot",
+  "launch": {
+    "cmd": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\godot_tool_win64\\Godot_v4.7.2-stable_win64_console.exe",
+    "args": [
+      "--path",
+      "."
+    ]
+  },
+  "log": {
+    "stdout": true
+  },
+  "ready": "Godot Engine v",
+  "readyIsBanner": true,
+  "sourceRoots": [
+    "."
+  ],
+  "vars": {},
+  "window": "Garden of Memories"
+}

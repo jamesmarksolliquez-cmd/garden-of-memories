@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="96" viewBox="0 0 144 96">
+<defs>
+ <linearGradient id="bedSoil" x1="0" y1="0" x2="0" y2="1">
+  <stop stop-color="#6b4732"/><stop offset="1" stop-color="#5a3b2a"/>
+ </linearGradient>
+ <!-- soft contact shadow under the raised frame -->
+ <rect x="6" y="18" width="132" height="72" rx="11" fill="#22331f" opacity="0.26"/>
+</defs>
+<!-- outer timber frame -->
+<rect x="8" y="10" width="128" height="72" rx="9" fill="#a27041" stroke="#523723" stroke-width="3.4"/>
+<g stroke="#523723" stroke-width="1.4" opacity="0.5">
+ <path d="M34 10 v72 M62 10 v72 M90 10 v72 M118 10 v72"/>
+</g>
+<!-- sunlit top lip of the frame -->
+<rect x="8" y="10" width="128" height="5" rx="3" fill="#dcb079" opacity="0.9"/>
+<!-- raised tilled soil mound (lighter, catches the sun) -->
+<rect x="15" y="17" width="114" height="58" rx="5" fill="#a87a4e"/>
+<rect x="17" y="19" width="110" height="54" rx="4" fill="url(#bedSoil)"/>
+<!-- inner recess shadow so the soil sits BELOW the timber -->
+<path d="M17 19 h110 v5 q-55 5 -110 0 Z" fill="#2b1a0c" opacity="0.45"/>
+<!-- ridges: brightly lit crests between the furrows -->
+<g stroke="#c08f5c" stroke-width="6" stroke-linecap="round" opacity="0.95">
+ <path d="M24 25 H120"/><path d="M24 42 H120"/><path d="M24 59 H120"/><path d="M24 73 H120"/>
+</g>
+<!-- furrows: deep shadow grooves -->
+<g stroke="#3a2413" stroke-width="4.4" stroke-linecap="round" opacity="0.9">
+ <path d="M26 33 H118"/><path d="M26 50 H118"/><path d="M26 66 H118"/>
+</g>
+<!-- groove lip highlight -->
+<g stroke="#d8ab77" stroke-width="1.5" stroke-linecap="round" opacity="0.7">
+ <path d="M28 36 H116"/><path d="M28 53 H116"/><path d="M28 69 H116"/>
+</g>
+<ellipse cx="89" cy="64" rx="2.5" ry="1.8" fill="#6b4530" opacity="0.42"/><ellipse cx="75" cy="54" rx="2.7" ry="1.3" fill="#6b4530" opacity="0.41"/><ellipse cx="50" cy="31" rx="2.2" ry="1.6" fill="#96684a" opacity="0.52"/><ellipse cx="108" cy="70" rx="1.8" ry="1.7" fill="#96684a" opacity="0.33"/><ellipse cx="33" cy="27" rx="2.6" ry="1.7" fill="#6b4530" opacity="0.45"/><ellipse cx="119" cy="53" rx="2.5" ry="1.4" fill="#96684a" opacity="0.63"/><ellipse cx="46" cy="52" rx="2.9" ry="2.2" fill="#6b4530" opacity="0.37"/><ellipse cx="37" cy="50" rx="2.6" ry="1.7" fill="#6b4530" opacity="0.62"/><ellipse cx="81" cy="51" rx="3.1" ry="1.8" fill="#6b4530" opacity="0.61"/><ellipse cx="107" cy="69" rx="2.0" ry="1.2" fill="#6b4530" opacity="0.46"/><ellipse cx="89" cy="57" rx="3.3" ry="1.8" fill="#6b4530" opacity="0.44"/><ellipse cx="95" cy="48" rx="2.1" ry="2.0" fill="#8a5c3e" opacity="0.33"/><ellipse cx="54" cy="72" rx="2.4" ry="1.8" fill="#6b4530" opacity="0.48"/><ellipse cx="87" cy="27" rx="2.4" ry="1.5" fill="#8a5c3e" opacity="0.34"/><ellipse cx="65" cy="68" rx="3.1" ry="1.4" fill="#6b4530" opacity="0.61"/><ellipse cx="90" cy="29" rx="2.8" ry="2.0" fill="#8a5c3e" opacity="0.61"/><ellipse cx="84" cy="40" rx="2.7" ry="1.2" fill="#96684a" opacity="0.51"/><ellipse cx="116" cy="36" rx="2.5" ry="1.3" fill="#6b4530" opacity="0.53"/><ellipse cx="44" cy="35" rx="2.5" ry="2.1" fill="#8a5c3e" opacity="0.65"/><ellipse cx="101" cy="65" rx="2.6" ry="2.1" fill="#96684a" opacity="0.63"/><ellipse cx="86" cy="59" rx="2.1" ry="1.8" fill="#6b4530" opacity="0.59"/><ellipse cx="114" cy="68" rx="2.0" ry="1.2" fill="#8a5c3e" opacity="0.48"/><ellipse cx="107" cy="39" rx="2.4" ry="1.7" fill="#6b4530" opacity="0.42"/><ellipse cx="42" cy="67" rx="2.2" ry="2.1" fill="#96684a" opacity="0.53"/><ellipse cx="75" cy="46" rx="1.7" ry="1.6" fill="#6b4530" opacity="0.45"/><ellipse cx="68" cy="61" rx="1.7" ry="1.5" fill="#8a5c3e" opacity="0.64"/>
+<g stroke="#8bc8d4" stroke-width="2.2" stroke-linecap="round" opacity="0.5"><path d="M38 34 H62"/><path d="M92 51 H118"/><path d="M50 66 H74"/></g>
+<!-- corner bolts -->
+<g fill="#efd6a6" stroke="#5f4029" stroke-width="1">
+ <circle cx="14" cy="16" r="2.2"/><circle cx="130" cy="16" r="2.2"/>
+ <circle cx="14" cy="76" r="2.2"/><circle cx="130" cy="76" r="2.2"/>
+</g>
+</svg>

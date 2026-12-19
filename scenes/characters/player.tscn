@@ -1,0 +1,109 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/player/parts/shadow.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/characters/player/parts/arm_front.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/characters/player/parts/leg_front.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/characters/player/parts/torso_front.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/characters/player/parts/head_front.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/characters/player/parts/hat_front.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/characters/player/parts/prop_harvest_basket.svg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/characters/player/bucket_empty.svg" id="9"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 12.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1")
+y_sort_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_player")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, 4)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("2")
+
+[node name="VisualRig" type="Node2D" parent="."]
+scale = Vector2(0.58, 0.58)
+
+[node name="BodyPivot" type="Node2D" parent="VisualRig"]
+
+[node name="FarArmPivot" type="Node2D" parent="VisualRig/BodyPivot"]
+position = Vector2(-19, -48)
+
+[node name="ArmSprite" type="Sprite2D" parent="VisualRig/BodyPivot/FarArmPivot"]
+texture = ExtResource("3")
+offset = Vector2(0, 12)
+
+[node name="OffHandSocket" type="Node2D" parent="VisualRig/BodyPivot/FarArmPivot"]
+position = Vector2(0, 24)
+
+[node name="FarLegPivot" type="Node2D" parent="VisualRig/BodyPivot"]
+position = Vector2(-8, -22)
+
+[node name="LegSprite" type="Sprite2D" parent="VisualRig/BodyPivot/FarLegPivot"]
+texture = ExtResource("4")
+offset = Vector2(0, 12)
+
+[node name="NearLegPivot" type="Node2D" parent="VisualRig/BodyPivot"]
+position = Vector2(8, -22)
+
+[node name="LegSprite" type="Sprite2D" parent="VisualRig/BodyPivot/NearLegPivot"]
+texture = ExtResource("4")
+offset = Vector2(0, 12)
+
+[node name="TorsoSprite" type="Sprite2D" parent="VisualRig/BodyPivot"]
+position = Vector2(0, -36)
+texture = ExtResource("5")
+
+[node name="HeadPivot" type="Node2D" parent="VisualRig/BodyPivot"]
+position = Vector2(0, -56)
+
+[node name="HeadSprite" type="Sprite2D" parent="VisualRig/BodyPivot/HeadPivot"]
+texture = ExtResource("6")
+offset = Vector2(0, -20)
+
+[node name="HatSprite" type="Sprite2D" parent="VisualRig/BodyPivot/HeadPivot"]
+position = Vector2(0, -34)
+texture = ExtResource("7")
+offset = Vector2(0, -8)
+
+[node name="BasketCarry" type="Sprite2D" parent="VisualRig/BodyPivot"]
+visible = false
+position = Vector2(0, -28)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("8")
+
+[node name="NearArmPivot" type="Node2D" parent="VisualRig/BodyPivot"]
+position = Vector2(19, -48)
+
+[node name="ArmSprite" type="Sprite2D" parent="VisualRig/BodyPivot/NearArmPivot"]
+texture = ExtResource("3")
+offset = Vector2(0, 12)
+
+[node name="HandSocket" type="Node2D" parent="VisualRig/BodyPivot/NearArmPivot"]
+position = Vector2(0, 24)
+
+[node name="ActionProp" type="Sprite2D" parent="VisualRig/BodyPivot/NearArmPivot/HandSocket"]
+visible = false
+scale = Vector2(0.78, 0.78)
+
+[node name="RefillBucket" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(16, -10)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("9")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+enabled = true
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+limit_left = 0
+limit_top = 0
+limit_right = 1920
+limit_bottom = 1280

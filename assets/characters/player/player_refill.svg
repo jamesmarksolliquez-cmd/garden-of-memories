@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="128" viewBox="0 0 96 128">
+  <ellipse cx="48" cy="116" rx="22" ry="6.5" fill="#2e4634" opacity="0.22"/>
+  <!-- Bent legs and boots -->
+  <path d="M37 82 L35 99 L25 107" fill="none" stroke="#5e4c3f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 82 L61 98 L70 102" fill="none" stroke="#5e4c3f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25 107 L17 111" stroke="#634330" stroke-width="8" stroke-linecap="round"/>
+  <path d="M70 102 L78 106" stroke="#634330" stroke-width="8" stroke-linecap="round"/>
+  <!-- Apron and leaning torso -->
+  <path d="M30 57 Q35 49 52 51 Q68 53 73 64 L66 91 Q47 94 29 84 Z" fill="#648e6c" stroke="#3e5e46" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M38 57 L64 61 L60 88 L34 83 Z" fill="#dfb46e" stroke="#9a723c" stroke-width="2.5"/>
+  <!-- Reaching arms -->
+  <path d="M32 60 L25 77 L19 88" fill="none" stroke="#648e6c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 60 L25 77 L19 88" fill="none" stroke="#f3c59e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 62 L75 76 L79 87" fill="none" stroke="#648e6c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 62 L75 76 L79 87" fill="none" stroke="#f3c59e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head lowered toward the stream -->
+  <ellipse cx="48" cy="37" rx="17" ry="17" fill="#6c4936" stroke="#493022" stroke-width="3.5"/>
+  <path d="M29 21 Q48 12 67 21 L65 29 Q48 24 31 30 Z" fill="#ebd08a" stroke="#a88047" stroke-width="3"/>
+  <path d="M25 29 Q48 23 71 29 Q69 35 48 35 Q27 35 25 29 Z" fill="#ebd08a" stroke="#a88047" stroke-width="3"/>
+</svg>

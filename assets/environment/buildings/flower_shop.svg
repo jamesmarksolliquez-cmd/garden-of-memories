@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="240" viewBox="0 0 260 240">
+<defs>
+ <linearGradient id="fsWall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fbf3e4"/><stop offset="1" stop-color="#e2d2b8"/></linearGradient>
+ <linearGradient id="fsRoof" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9389ad"/><stop offset="1" stop-color="#655a80"/></linearGradient>
+</defs>
+<ellipse cx="130" cy="226" rx="112" ry="15" fill="#2c422c" opacity="0.24"/>
+<path d="M32 104 L130 34 L228 104 V206 H32 Z" fill="url(#fsWall)" stroke="#5c515d" stroke-width="4.6" stroke-linejoin="round"/>
+<!-- striped awning over the shop front -->
+<path d="M18 106 L130 24 L242 106 L232 118 L130 44 L28 118 Z" fill="url(#fsRoof)" stroke="#48405c" stroke-width="4.6" stroke-linejoin="round"/>
+<g>
+ <rect x="46" y="112" width="168" height="24" rx="4" fill="#c4697e" stroke="#7a3f4e" stroke-width="3"/>
+ <g fill="#fbeedb"><rect x="60" y="112" width="16" height="24"/><rect x="100" y="112" width="16" height="24"/><rect x="140" y="112" width="16" height="24"/><rect x="180" y="112" width="16" height="24"/></g>
+ <path d="M46 136 q10 10 21 0 q10 10 21 0 q10 10 21 0 q10 10 21 0 q10 10 21 0 q10 10 21 0 q10 10 21 0 q10 10 21 0" fill="#c4697e" stroke="#7a3f4e" stroke-width="2.2"/>
+</g>
+<!-- round sign with a rose -->
+<circle cx="130" cy="80" r="16" fill="#f9ecca" stroke="#6d5642" stroke-width="3"/>
+<g fill="#e06e84"><circle cx="130" cy="74" r="5.4"/><circle cx="135" cy="80" r="5.4"/><circle cx="130" cy="86" r="5.4"/><circle cx="125" cy="80" r="5.4"/></g>
+<circle cx="130" cy="80" r="3.4" fill="#f6cf6a"/>
+<!-- arched door -->
+<path d="M106 148 Q130 128 154 148 V206 H106 Z" fill="#7fa492" stroke="#4b685a" stroke-width="4"/>
+<circle cx="146" cy="180" r="3.2" fill="#f3d485"/>
+<!-- window displays -->
+<rect x="52" y="146" width="40" height="36" rx="4" fill="#bfe0d8" stroke="#5c515d" stroke-width="3.4"/>
+<rect x="168" y="146" width="40" height="36" rx="4" fill="#bfe0d8" stroke="#5c515d" stroke-width="3.4"/>
+<rect x="46" y="180" width="52" height="12" rx="3" fill="#94674a" stroke="#563c28" stroke-width="2.4"/>
+<rect x="162" y="180" width="52" height="12" rx="3" fill="#94674a" stroke="#563c28" stroke-width="2.4"/>
+<g fill="#eb8297"><circle cx="60" cy="178" r="5.4"/><circle cx="74" cy="176" r="6"/><circle cx="88" cy="178" r="5.4"/></g>
+<g fill="#f0c858"><circle cx="176" cy="178" r="5.4"/><circle cx="190" cy="176" r="6"/><circle cx="204" cy="178" r="5.4"/></g>
+<g fill="#8f6ab0"><circle cx="60" cy="178" r="2"/><circle cx="74" cy="176" r="2.2"/><circle cx="176" cy="178" r="2"/><circle cx="190" cy="176" r="2.2"/></g>
+<!-- potted flowers by the door -->
+<path d="M50 212 h20 l-3 14 h-14 Z" fill="#b96c4d" stroke="#6f3d2b" stroke-width="2.2"/>
+<g fill="#e06e84"><circle cx="56" cy="206" r="4.6"/><circle cx="64" cy="204" r="4.6"/><circle cx="60" cy="200" r="4.6"/></g>
+<path d="M190 212 h20 l-3 14 h-14 Z" fill="#b96c4d" stroke="#6f3d2b" stroke-width="2.2"/>
+<g fill="#f0c858"><circle cx="196" cy="206" r="4.6"/><circle cx="204" cy="204" r="4.6"/><circle cx="200" cy="200" r="4.6"/></g>
+</svg>

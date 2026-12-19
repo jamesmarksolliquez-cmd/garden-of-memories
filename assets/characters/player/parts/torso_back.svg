@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <path d="M11 19 Q13 7 32 7 Q51 7 53 19 L55 49 Q32 55 9 49 Z" fill="#6b9a76" stroke="#3a5742" stroke-width="3.4" stroke-linejoin="round"/>
+ <path d="M21 9 Q32 14 43 9" fill="none" stroke="#3a5742" stroke-width="2.2" stroke-linecap="round"/>
+ <!-- crossed straps -->
+ <path d="M20 18 L44 33 M44 18 L20 33" stroke="#946b35" stroke-width="4.2" stroke-linecap="round"/>
+ <path d="M20 18 L44 33 M44 18 L20 33" stroke="#e2b873" stroke-width="2.4" stroke-linecap="round"/>
+ <!-- waistband -->
+ <path d="M12 33 Q32 37 52 33" fill="none" stroke="#946b35" stroke-width="4.6" stroke-linecap="round"/>
+ <path d="M12 33 Q32 37 52 33" fill="none" stroke="#e2b873" stroke-width="2.6" stroke-linecap="round"/>
+ <!-- lower apron panel + bow -->
+ <path d="M15 36 Q32 40 49 36 L47 50 Q32 54 17 50 Z" fill="#e2b873" opacity="0.9"/>
+ <path d="M32 37 L25 45 M32 37 L39 45" stroke="#946b35" stroke-width="3.4" stroke-linecap="round"/>
+ <path d="M32 37 L25 45 M32 37 L39 45" stroke="#e2b873" stroke-width="1.8" stroke-linecap="round"/>
+ <circle cx="32" cy="36.5" r="3" fill="#e2b873" stroke="#946b35" stroke-width="1.8"/>
+ <!-- button dots -->
+ <circle cx="20.5" cy="18.5" r="1.6" fill="#f0c860" stroke="#8a6a25" stroke-width="0.9"/>
+ <circle cx="43.5" cy="18.5" r="1.6" fill="#f0c860" stroke="#8a6a25" stroke-width="0.9"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <g transform="rotate(35 32 32)">
+  <rect x="29.4" y="5" width="5.2" height="37" rx="2.6" fill="#a1713f" stroke="#543720" stroke-width="2.2"/>
+  <path d="M31 8.5 V36" stroke="#c1935d" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+  <!-- D-grip -->
+  <path d="M25 5 H39 Q40.5 5 40.5 7.4 Q40.5 11 36 11 H28 Q23.5 11 23.5 7.4 Q23.5 5 25 5 Z" fill="#6f4d2e" stroke="#402a18" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- blade -->
+  <path d="M23 39.5 H41 Q42 39.5 41.4 41 L39.6 52 Q32 59 24.6 52 L22.6 41 Q23 39.5 23 39.5 Z" fill="#c3ced3" stroke="#4a5960" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M26.5 42.6 Q29 48 27.6 53.6" fill="none" stroke="#eef4f6" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+  <path d="M24 40.6 H40" stroke="#8d9ba2" stroke-width="1.6" stroke-linecap="round"/>
+ </g>
+</svg>

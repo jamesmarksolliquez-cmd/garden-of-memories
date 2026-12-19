@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="146" viewBox="0 0 150 146">
+ <rect x="18" y="14" width="114" height="118" rx="8" fill="#5e412c" opacity="0.22"/>
+ <rect x="22" y="10" width="106" height="124" rx="6" fill="#a8764b" stroke="#5d3f2b" stroke-width="4"/>
+ <g stroke="#6c4932" stroke-width="3">
+  <line x1="24" y1="26" x2="126" y2="26"/><line x1="24" y1="42" x2="126" y2="42"/>
+  <line x1="24" y1="58" x2="126" y2="58"/><line x1="24" y1="74" x2="126" y2="74"/>
+  <line x1="24" y1="90" x2="126" y2="90"/><line x1="24" y1="106" x2="126" y2="106"/>
+  <line x1="24" y1="122" x2="126" y2="122"/>
+ </g>
+ <!-- Side rails & corner posts -->
+ <rect x="14" y="6" width="12" height="132" rx="4" fill="#c99560" stroke="#5d3f2b" stroke-width="3.5"/>
+ <rect x="124" y="6" width="12" height="132" rx="4" fill="#c99560" stroke="#5d3f2b" stroke-width="3.5"/>
+ <g fill="#dfb077" stroke="#5d3f2b" stroke-width="3">
+  <rect x="11" y="4" width="18" height="16" rx="4"/><rect x="121" y="4" width="18" height="16" rx="4"/>
+  <rect x="11" y="124" width="18" height="16" rx="4"/><rect x="121" y="124" width="18" height="16" rx="4"/>
+ </g>
+</svg>

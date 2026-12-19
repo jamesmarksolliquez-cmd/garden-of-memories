@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="300" viewBox="0 0 340 300">
+<defs>
+ <linearGradient id="fhWall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fbf0d4"/><stop offset="1" stop-color="#e6cb98"/></linearGradient>
+ <linearGradient id="fhRoof" x1="0" y1="0" x2="0.2" y2="1"><stop stop-color="#d07e5e"/><stop offset="0.55" stop-color="#b35f4b"/><stop offset="1" stop-color="#8a4438"/></linearGradient>
+ <linearGradient id="fhGlass" x1="0" y1="0" x2="0.4" y2="1"><stop stop-color="#d9f0ea"/><stop offset="1" stop-color="#8dbdb7"/></linearGradient>
+</defs>
+<ellipse cx="170" cy="286" rx="150" ry="20" fill="#2c422c" opacity="0.26"/>
+<!-- porch shadow -->
+<rect x="66" y="236" width="208" height="16" rx="8" fill="#5b4a33" opacity="0.22"/>
+<!-- chimney -->
+<path d="M236 54 h34 v70 h-34 z" fill="#b0a693" stroke="#5f5749" stroke-width="3.4"/>
+<path d="M232 50 h42 v10 h-42 z" fill="#978d7a" stroke="#5f5749" stroke-width="3"/>
+<g stroke="#8d8471" stroke-width="1.6" opacity="0.8">
+ <path d="M236 70 h34 M236 88 h34 M236 106 h34 M250 54 v18 M266 70 v18 M242 88 v18 M258 106 v16"/>
+</g>
+<path d="M262 30 q-8 -12 4 -18 q10 -6 6 -16" fill="none" stroke="#e9e2d4" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+<!-- walls -->
+<path d="M56 128 L170 52 L284 128 V250 H56 Z" fill="url(#fhWall)" stroke="#6c4b36" stroke-width="5" stroke-linejoin="round"/>
+<!-- timber corner posts -->
+<path d="M56 132 v116 M284 132 v116 M58 132 h-8 M282 132 h8" stroke="#8a5f3c" stroke-width="7" stroke-linecap="round"/>
+<!-- roof: two planes with shingle rows -->
+<path d="M34 130 L170 30 L306 130 L294 146 L170 54 L46 146 Z" fill="url(#fhRoof)" stroke="#5b362d" stroke-width="5" stroke-linejoin="round"/>
+<g stroke="#e9a488" stroke-width="2" opacity="0.55">
+ <path d="M78 106 L170 42 L262 106 M96 94 L170 48 L244 94 M114 82 L170 54 L226 82"/>
+</g>
+<path d="M34 130 L306 130" stroke="#7a4034" stroke-width="4" opacity="0.6"/>
+<!-- attic gable window -->
+<circle cx="170" cy="92" r="16" fill="url(#fhGlass)" stroke="#6c4b36" stroke-width="4"/>
+<path d="M170 76 V108 M154 92 H186" stroke="#f8ecd0" stroke-width="2.6"/>
+<path d="M160 84 Q166 79 172 82" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.6" stroke-linecap="round"/>
+<!-- flower boxes + windows -->
+<g>
+ <rect x="72" y="158" width="46" height="42" rx="4" fill="url(#fhGlass)" stroke="#6c4b36" stroke-width="4"/>
+ <path d="M95 158 V200 M72 179 H118" stroke="#f8ecd0" stroke-width="2.6"/>
+ <rect x="66" y="196" width="58" height="12" rx="3" fill="#9c6c45" stroke="#583c28" stroke-width="2.4"/>
+ <g fill="#e8797e"><circle cx="76" cy="194" r="5"/><circle cx="90" cy="192" r="5.5"/><circle cx="104" cy="194" r="5"/><circle cx="116" cy="193" r="4.4"/></g>
+ <g fill="#f3d06a"><circle cx="76" cy="194" r="2"/><circle cx="90" cy="192" r="2.2"/><circle cx="104" cy="194" r="2"/></g>
+</g>
+<g>
+ <rect x="222" y="158" width="46" height="42" rx="4" fill="url(#fhGlass)" stroke="#6c4b36" stroke-width="4"/>
+ <path d="M245 158 V200 M222 179 H268" stroke="#f8ecd0" stroke-width="2.6"/>
+ <rect x="216" y="196" width="58" height="12" rx="3" fill="#9c6c45" stroke="#583c28" stroke-width="2.4"/>
+ <g fill="#f0b0c8"><circle cx="226" cy="194" r="5"/><circle cx="240" cy="192" r="5.5"/><circle cx="254" cy="194" r="5"/><circle cx="266" cy="193" r="4.4"/></g>
+ <g fill="#f3d06a"><circle cx="226" cy="194" r="2"/><circle cx="240" cy="192" r="2.2"/><circle cx="254" cy="194" r="2"/></g>
+</g>
+<!-- porch, door and steps -->
+<path d="M126 160 Q170 132 214 160 V250 H126 Z" fill="#8f5c3b" stroke="#533626" stroke-width="4.4"/>
+<rect x="134" y="166" width="30" height="76" rx="3" fill="#a06c47"/>
+<rect x="176" y="166" width="30" height="76" rx="3" fill="#a06c47"/>
+<path d="M142 176 h14 v20 h-14 z M184 176 h14 v20 h-14 z" fill="#d6efe8" stroke="#6d5136" stroke-width="2"/>
+<circle cx="212" cy="204" r="4" fill="#f3d485" stroke="#8a6a2b" stroke-width="1.4"/>
+<!-- door lamp -->
+<path d="M222 168 v8" stroke="#6c4b36" stroke-width="2.6"/>
+<rect x="214" y="176" width="16" height="18" rx="4" fill="#ffe8a4" stroke="#614632" stroke-width="2.6"/>
+<circle cx="222" cy="185" r="4" fill="#fff6cf"/>
+<!-- stone steps -->
+<rect x="112" y="246" width="116" height="14" rx="5" fill="#d6c7a6" stroke="#7a6c55" stroke-width="3"/>
+<rect x="120" y="256" width="100" height="12" rx="4" fill="#c4b492" stroke="#7a6c55" stroke-width="3"/>
+<!-- climbing ivy -->
+<g fill="#5d9455" stroke="#3f6b40" stroke-width="1.2" opacity="0.95">
+ <circle cx="62" cy="150" r="5"/><circle cx="70" cy="162" r="4.4"/><circle cx="60" cy="174" r="4.8"/><circle cx="68" cy="186" r="4.2"/>
+</g>
+</svg>

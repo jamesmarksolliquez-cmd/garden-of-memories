@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+ <!-- rear handle -->
+ <path d="M15 25 Q8 15 20 12.5 Q28 12 29 21" fill="none" stroke="#2f5668" stroke-width="3.4" stroke-linecap="round"/>
+ <!-- spout with rose -->
+ <path d="M32 29 L46.5 17.5" stroke="#5a9ab6" stroke-width="5.2" stroke-linecap="round"/>
+ <path d="M32 29 L46.5 17.5" stroke="#2f5668" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+ <ellipse cx="47.5" cy="16.5" rx="3.4" ry="5.2" transform="rotate(-38 47.5 16.5)" fill="#9fd3e4" stroke="#2f5668" stroke-width="1.9"/>
+ <path d="M45.4 14.6 l1.2 1 M47 13 l1.2 1 M48.6 11.6 l1.2 1" stroke="#2f5668" stroke-width="1" stroke-linecap="round"/>
+ <!-- body -->
+ <path d="M14 22.5 H35 Q37.5 22.5 37.5 25.5 L36.4 37 Q36 41 31 41 H18.5 Q14 41 13.4 37 L12.6 25.5 Q12.6 22.5 14 22.5 Z" fill="#5a9ab6" stroke="#2f5668" stroke-width="2.7" stroke-linejoin="round"/>
+ <ellipse cx="25" cy="23" rx="8.4" ry="3" fill="#8cc8dd" stroke="#2f5668" stroke-width="2"/>
+ <path d="M16 26 Q15.6 33 16.4 38.4" fill="none" stroke="#a5dced" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+ <path d="M14.6 30.4 H35.6" stroke="#2f5668" stroke-width="1.4" opacity="0.35"/>
+</svg>

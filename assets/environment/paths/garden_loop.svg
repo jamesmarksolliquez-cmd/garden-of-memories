@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+ <defs>
+  <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#e8d6ae"/><stop offset="1" stop-color="#cbb487"/></linearGradient>
+  <pattern id="gravel" width="46" height="32" patternUnits="userSpaceOnUse"><ellipse cx="8" cy="9" rx="4" ry="2" fill="#f2e7cc"/><ellipse cx="30" cy="23" rx="5" ry="2.6" fill="#ae956c" opacity=".55"/><circle cx="39" cy="7" r="1.4" fill="#f8efd8"/></pattern>
+ </defs>
+ <path d="M166 360C242 347 272 300 348 270S525 262 657 270 833 274 903 285 1010 340 1031 403 1052 496 1090 547" fill="none" stroke="#a98e65" stroke-width="84" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
+ <path d="M166 360C242 347 272 300 348 270S525 262 657 270 833 274 903 285 1010 340 1031 403 1052 496 1090 547" fill="none" stroke="url(#earth)" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M166 360C242 347 272 300 348 270S525 262 657 270 833 274 903 285 1010 340 1031 403 1052 496 1090 547" fill="none" stroke="url(#gravel)" stroke-width="66" stroke-linecap="round" stroke-linejoin="round" opacity=".76"/>
+ <path d="M334 270C332 392 345 499 337 626M890 285C893 362 900 428 895 502 889 558 875 602 852 645M354 625C488 660 675 663 852 645" fill="none" stroke="#aa9068" stroke-width="84" stroke-linecap="round" opacity=".28"/>
+ <path d="M334 270C332 392 345 499 337 626M890 285C893 362 900 428 895 502 889 558 875 602 852 645M354 625C488 660 675 663 852 645" fill="none" stroke="url(#earth)" stroke-width="72" stroke-linecap="round"/>
+ <path d="M334 270C332 392 345 499 337 626M890 285C893 362 900 428 895 502 889 558 875 602 852 645M354 625C488 660 675 663 852 645" fill="none" stroke="url(#gravel)" stroke-width="66" stroke-linecap="round" opacity=".62"/>
+</svg>

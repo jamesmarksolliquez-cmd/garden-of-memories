@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <path d="M22 17 Q23 7 34 7 Q44 8 45 20 L46 49 Q34 54 20 49 Z" fill="#6b9a76" stroke="#3a5742" stroke-width="3.4" stroke-linejoin="round"/>
+ <path d="M25 14 Q24 28 24 44" fill="none" stroke="#8fb99a" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+ <!-- apron front panel on chest side -->
+ <path d="M32 18 Q41 18 45 22 L46 49 Q37 52 30 50 Z" fill="#e2b873" stroke="#946b35" stroke-width="2.7" stroke-linejoin="round"/>
+ <path d="M33 9 L35 19" stroke="#946b35" stroke-width="3.8" stroke-linecap="round"/>
+ <path d="M33 9 L35 19" stroke="#e2b873" stroke-width="2.1" stroke-linecap="round"/>
+ <circle cx="34.5" cy="20.5" r="1.7" fill="#f0c860" stroke="#8a6a25" stroke-width="0.9"/>
+ <!-- waist tie sweeping back -->
+ <path d="M21 32 Q29 34 37 33" fill="none" stroke="#946b35" stroke-width="4" stroke-linecap="round"/>
+ <path d="M21 32 Q29 34 37 33" fill="none" stroke="#e2b873" stroke-width="2.2" stroke-linecap="round"/>
+ <!-- side pocket -->
+ <path d="M35 35 H44 V44 Q39 46 35 44 Z" fill="#f2d69c" stroke="#946b35" stroke-width="1.7"/>
+</svg>

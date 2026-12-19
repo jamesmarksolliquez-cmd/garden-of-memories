@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="96" viewBox="0 0 150 96">
+<ellipse cx="75" cy="90" rx="60" ry="7" fill="#3b2a1f" opacity="0.2"/>
+<rect x="8" y="24" width="134" height="16" rx="5" fill="#cfa069" stroke="#7b5330" stroke-width="3"/>
+<g fill="#7b5330"><rect x="18" y="40" width="10" height="42" rx="3"/><rect x="122" y="40" width="10" height="42" rx="3"/></g>
+<rect x="30" y="44" width="90" height="8" rx="3" fill="#a87f52" stroke="#6d5136" stroke-width="2"/>
+<!-- pots, soil, seedlings -->
+<path d="M28 10 h20 l-3 14 h-14 Z" fill="#b96c4d" stroke="#6f3d2b" stroke-width="2.2"/>
+<g fill="#5f9450"><ellipse cx="33" cy="6" rx="5" ry="3.4"/><ellipse cx="43" cy="5" rx="5" ry="3.4"/></g>
+<path d="M58 8 h22 l-3 16 h-16 Z" fill="#c9885f" stroke="#8f5a3a" stroke-width="2.2"/>
+<ellipse cx="69" cy="8" rx="11" ry="3" fill="#5a3b2a" stroke="#3b271c" stroke-width="1.6"/>
+<g fill="#6baa58"><ellipse cx="65" cy="2" rx="4.4" ry="3"/><ellipse cx="73" cy="2" rx="4.4" ry="3"/></g>
+<rect x="92" y="8" width="24" height="16" rx="3" fill="#8a6a4a" stroke="#5a412c" stroke-width="2.2"/>
+<g fill="#6d4a31"><ellipse cx="98" cy="10" rx="5" ry="2.4"/><ellipse cx="108" cy="11" rx="5" ry="2.4"/></g>
+<path d="M124 14 q-8 -10 -2 -16 q8 4 2 16 Z" fill="#6baa58" stroke="#3f6b32" stroke-width="1.8"/>
+</svg>

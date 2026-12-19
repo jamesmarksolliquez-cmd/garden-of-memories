@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <g transform="rotate(35 32 32)">
+  <rect x="29.7" y="6" width="4.8" height="39" rx="2.4" fill="#a1713f" stroke="#543720" stroke-width="2.1"/>
+  <path d="M31.1 9 V42" stroke="#c1935d" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+  <!-- head bar -->
+  <path d="M17 45 H47" stroke="#6d787e" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M18 44 H46" stroke="#93a0a6" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- tines -->
+  <path d="M19 46.5 V55 M24.6 46.5 V55 M30.2 46.5 V55 M35.8 46.5 V55 M41.4 46.5 V55 M46 46.5 V53" stroke="#4f595f" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M17 43 H47" stroke="#8b623c" stroke-width="2" stroke-linecap="round"/>
+ </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <!-- ears -->
+ <ellipse cx="15" cy="35" rx="4.2" ry="5" fill="#f6cba4" stroke="#c1825c" stroke-width="2.4"/>
+ <ellipse cx="49" cy="35" rx="4.2" ry="5" fill="#f6cba4" stroke="#c1825c" stroke-width="2.4"/>
+ <!-- neck -->
+ <path d="M27 46 h10 v9 h-10 z" fill="#e3ab82" stroke="#c1825c" stroke-width="2.1" stroke-linejoin="round"/>
+ <!-- face -->
+ <path d="M32 11 Q48 11 48 30 Q48 44 40 49 Q32 53 24 49 Q16 44 16 30 Q16 11 32 11 Z" fill="#f6cba4" stroke="#c1825c" stroke-width="2.9" stroke-linejoin="round"/>
+ <path d="M20 30 Q22 42 30 47" fill="none" stroke="#ffe0c2" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+ <!-- hair: fringe with a soft side part -->
+ <path d="M15 31 Q13 10 32 10 Q51 10 49 31 Q45 20 38 19 Q33 18 31 23 Q28 18 22 20 Q17 22 15 31 Z" fill="#6a4530" stroke="#42291a" stroke-width="2.8" stroke-linejoin="round"/>
+ <path d="M21 17 Q31 13 41 17" fill="none" stroke="#8d6247" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+ <!-- brows -->
+ <path d="M23 29 Q26 27.5 29 29" fill="none" stroke="#42291a" stroke-width="1.8" stroke-linecap="round"/>
+ <path d="M35 29 Q38 27.5 41 29" fill="none" stroke="#42291a" stroke-width="1.8" stroke-linecap="round"/>
+ <!-- eyes -->
+ <ellipse cx="26" cy="33.5" rx="2.5" ry="3" fill="#33241d"/>
+ <ellipse cx="38" cy="33.5" rx="2.5" ry="3" fill="#33241d"/>
+ <circle cx="25.1" cy="32.4" r="1" fill="#ffffff"/><circle cx="37.1" cy="32.4" r="1" fill="#ffffff"/>
+ <!-- blush + smile -->
+ <ellipse cx="21.5" cy="39" rx="3.4" ry="1.8" fill="#ea9486" opacity="0.6"/>
+ <ellipse cx="42.5" cy="39" rx="3.4" ry="1.8" fill="#ea9486" opacity="0.6"/>
+ <path d="M28 41 Q32 44.6 36 41" fill="none" stroke="#a8574c" stroke-width="2" stroke-linecap="round"/>
+</svg>

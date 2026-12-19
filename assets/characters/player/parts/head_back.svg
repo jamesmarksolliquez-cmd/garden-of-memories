@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <ellipse cx="15" cy="35" rx="4" ry="4.8" fill="#f6cba4" stroke="#c1825c" stroke-width="2.4"/>
+ <ellipse cx="49" cy="35" rx="4" ry="4.8" fill="#f6cba4" stroke="#c1825c" stroke-width="2.4"/>
+ <path d="M27 46 h10 v9 h-10 z" fill="#e3ab82" stroke="#c1825c" stroke-width="2.1" stroke-linejoin="round"/>
+ <!-- back of head fully covered by hair -->
+ <path d="M32 9 Q50 9 50 31 Q50 46 32 50 Q14 46 14 31 Q14 9 32 9 Z" fill="#6a4530" stroke="#42291a" stroke-width="2.9" stroke-linejoin="round"/>
+ <path d="M20 22 Q32 17 44 22 M19 31 Q32 27 45 31 M21 40 Q32 37 43 40" fill="none" stroke="#8d6247" stroke-width="2.1" stroke-linecap="round" opacity="0.6"/>
+ <!-- nape strands -->
+ <path d="M24 45 Q28 49 28 52 M40 45 Q36 49 36 52 M32 47 V52" fill="none" stroke="#42291a" stroke-width="2" stroke-linecap="round"/>
+</svg>

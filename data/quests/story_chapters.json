@@ -1,0 +1,14 @@
+{
+  "chapters": [
+    {"title":"A Forgotten Garden", "intro":"The old garden gate creaks open. Weeds have swallowed Grandpa's paths, but beneath the wild growth you can still see the shape of the place he loved.\n\nExplore the grounds and clear three weed patches to begin anew.", "memory":"Grandpa's garden gate"},
+    {"title":"Seeds of Hope", "intro":"Beside Grandpa's wooden shed lies a folded note: 'Start with something simple. A little care, given each day, can change everything.'\n\nGather your carrot seeds, plant them in the beds, and water them well.", "memory":"A packet of carrot seeds"},
+    {"title":"The First Harvest", "intro":"After patient mornings and gentle watering, bright carrots push through the rich earth. Their color brings back a warm memory of Grandpa carrying a basket toward town.", "memory":"The first harvest basket"},
+    {"title":"The Village Market", "intro":"Mara at the Village Market remembers Grandpa well. 'He always saved the best of the harvest for his neighbors,' she smiles. 'Your garden is welcome here.'", "memory":"Grandpa's market day"},
+    {"title":"A Garden in Bloom", "intro":"Tessa at the Flower Shop shares an envelope from years ago—sketches of sunflowers and roses Grandpa planted for the village children.", "memory":"The sunflower bed"},
+    {"title":"The Lost Memories", "intro":"Around the creek, flower court, and farmhouse corner wait keepsakes and letters that tell the story of how the garden brought the village through a hard winter.", "memory":"A place to gather"},
+    {"title":"A New Beginning", "intro":"With the lower beds restored and the Greenhouse shining once more, Elder Rowan smiles. 'Your grandfather hoped we would tend this place together.'", "memory":"A promise shared"},
+    {"title":"The Grand Garden Festival", "intro":"Warm lantern light fills the garden paths. Neighbors gather beneath the arches as Elder Rowan opens Grandpa's final letter for the celebration.", "memory":"The garden is alive again"}
+  ],
+  "ending_title":"THE GARDEN IS ALIVE AGAIN",
+  "ending_text":"My dear gardener,\n\nIf you are reading this beneath the festival lanterns, then the garden has found its way back to the people it was always meant for. I never dreamed of the biggest garden. I dreamed of a place where we could grow together, share what we have, and make memories worth keeping.\n\nYou have given that dream another spring. Thank you for tending it with such a kind heart.\n\nWith all my love,\nGrandpa"
+}

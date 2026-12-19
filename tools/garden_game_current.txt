@@ -1,0 +1,806 @@
+extends Node2D
+
+const MENU_SCENE := "res://scenes/main_menu/main_menu.tscn"
+const PLOT_SCENE: PackedScene = preload("res://scenes/garden/garden_plot.tscn")
+
+const INTERIOR_SCENES := {
+	"farmhouse": "res://scenes/interiors/farmhouse_interior.tscn",
+	"greenhouse": "res://scenes/interiors/greenhouse_interior.tscn",
+	"shed": "res://scenes/interiors/shed_interior.tscn",
+	"market": "res://scenes/interiors/market_interior.tscn",
+	"flower_shop": "res://scenes/interiors/flower_shop_interior.tscn"
+}
+
+const GARDEN_TEXTURE: Texture2D = preload("res://assets/backgrounds/garden_day.svg")
+const PATH_TEXTURE: Texture2D = preload("res://assets/environment/paths/garden_paths.svg")
+const CREEK_TEXTURE: Texture2D = preload("res://assets/environment/water/creek.svg")
+const CREEK_RIPPLE_TEXTURE: Texture2D = preload("res://assets/environment/water/creek_ripples.svg")
+const BUCKET_RIPPLE_TEXTURE: Texture2D = preload("res://assets/environment/water/bucket_ripple.svg")
+
+const WEED_TEXTURE: Texture2D = preload("res://assets/environment/grass/weed_patch.svg")
+const MEMORY_TEXTURE: Texture2D = preload("res://assets/ui/icons/memory_leaf.svg")
+const LANTERN_TEXTURE: Texture2D = preload("res://assets/ui/icons/memory_lantern.svg")
+const ARCH_TEXTURE: Texture2D = preload("res://assets/environment/decorations/festival_arch.svg")
+
+const FARMHOUSE_TEXTURE: Texture2D = preload("res://assets/environment/buildings/farmhouse_v2.svg")
+const GREENHOUSE_TEXTURE: Texture2D = preload("res://assets/environment/buildings/greenhouse.svg")
+const SHED_TEXTURE: Texture2D = preload("res://assets/environment/buildings/storage_shed.svg")
+const MARKET_TEXTURE: Texture2D = preload("res://assets/environment/buildings/market_stall.svg")
+const FLOWER_SHOP_TEXTURE: Texture2D = preload("res://assets/environment/buildings/flower_shop.svg")
+
+const APPLE_TREE_TEX: Texture2D = preload("res://assets/environment/trees/old_apple_tree.svg")
+const PEAR_TREE_TEX: Texture2D = preload("res://assets/environment/trees/pear_tree.svg")
+const FLOWER_TREE_TEX: Texture2D = preload("res://assets/environment/trees/flowering_tree.svg")
+const PINE_TREE_TEX: Texture2D = preload("res://assets/environment/trees/pine_tree.svg")
+const BUSH_GREEN_TEX: Texture2D = preload("res://assets/environment/decorations/bush_green.svg")
+const BUSH_FLOWER_TEX: Texture2D = preload("res://assets/environment/decorations/bush_flowering.svg")
+const ROCK_TEX: Texture2D = preload("res://assets/environment/decorations/rock_mossy.svg")
+const FENCE_H_TEX: Texture2D = preload("res://assets/environment/fences/fence_h.svg")
+const BENCH_TEX: Texture2D = preload("res://assets/environment/decorations/garden_bench.svg")
+
+const PLOT_POSITIONS := [
+	Vector2(610, 520), Vector2(760, 520), Vector2(910, 520), Vector2(1060, 520),
+	Vector2(610, 655), Vector2(760, 655), Vector2(910, 655), Vector2(1060, 655),
+	Vector2(610, 790), Vector2(760, 790), Vector2(910, 790), Vector2(1060, 790)
+]
+
+# --- Vegetation scatter (Phase 4) -------------------------------------
+# Deterministic decoration only: nothing here changes gameplay state.
+const VEG_TUFT_SMALL: Texture2D = preload("res://assets/environment/grass/tuft_small.svg")
+const VEG_TUFT_TALL: Texture2D = preload("res://assets/environment/grass/tuft_tall.svg")
+const VEG_CLOVER: Texture2D = preload("res://assets/environment/grass/clover_patch.svg")
+const VEG_LEAVES: Texture2D = preload("res://assets/environment/grass/fallen_leaves.svg")
+const VEG_ROCK_SMALL: Texture2D = preload("res://assets/environment/decorations/rock_small.svg")
+const VEG_SHADOW: Texture2D = preload("res://assets/environment/decorations/shadow_soft.svg")
+const PLAZA_COBBLE_TEX: Texture2D = preload("res://assets/environment/decorations/plaza_cobbles.svg")
+const TREE_BIRCH_TEX: Texture2D = preload("res://assets/environment/trees/birch_tree.svg")
+const SIGN_TEX: Texture2D = preload("res://assets/environment/decorations/garden_sign.svg")
+const COMPOST_TEX: Texture2D = preload("res://assets/environment/decorations/compost_bin.svg")
+const TRELLIS_TEX: Texture2D = preload("res://assets/environment/decorations/trellis.svg")
+const BARROW_PROP_TEX: Texture2D = preload("res://assets/environment/decorations/wheelbarrow_prop.svg")
+const FENCE_V_TEX: Texture2D = preload("res://assets/environment/fences/fence_v.svg")
+
+# Areas where grass/flowers must never sprout.
+const NO_SCATTER_RECTS := [
+	Rect2(520, 440, 620, 440),   # central planting court
+	Rect2(180, 300, 300, 230),   # farmhouse footprint + porch
+	Rect2(170, 650, 210, 200),   # flower shop footprint
+	Rect2(1250, 200, 240, 230),  # greenhouse footprint
+	Rect2(1530, 400, 190, 200),  # storage shed footprint
+	Rect2(1420, 690, 230, 220),  # market footprint
+	Rect2(1130, 620, 200, 180),  # gathering plaza
+]
+
+# Paths (segment pairs) — vegetation keeps a margin from them.
+const NO_SCATTER_PATHS := [
+	[Vector2(320, 492), Vector2(320, 590)],
+	[Vector2(320, 590), Vector2(496, 590)],
+	[Vector2(496, 388), Vector2(496, 1078)],
+	[Vector2(496, 388), Vector2(1360, 388)],
+	[Vector2(960, 388), Vector2(960, 236)],
+	[Vector2(560, 268), Vector2(1170, 268)],
+	[Vector2(1224, 388), Vector2(1224, 1078)],
+	[Vector2(1224, 598), Vector2(1618, 598)],
+	[Vector2(1224, 902), Vector2(1532, 902)],
+	[Vector2(496, 848), Vector2(272, 848)],
+	[Vector2(272, 848), Vector2(272, 1078)],
+	[Vector2(272, 1078), Vector2(1532, 1078)],
+	[Vector2(830, 592), Vector2(1170, 592)],
+]
+
+const LANDMARKS := [
+	{"id": "farmhouse_yard", "name": "Farmhouse Courtyard", "pos": Vector2(340, 520)},
+	{"id": "creek_bank", "name": "Northern Creek", "pos": Vector2(820, 255)},
+	{"id": "garden_court", "name": "Central Planting Beds", "pos": Vector2(835, 590)},
+	{"id": "flower_court", "name": "Flower Court", "pos": Vector2(290, 940)},
+	{"id": "gathering_plaza", "name": "Village Gathering Plaza", "pos": Vector2(1220, 710)}
+]
+
+var outdoor_world: Node2D
+var active_interior: InteriorRoom
+var creek_ripples: Sprite2D
+var festival_arch_sprite: Sprite2D
+var world_fx: Node2D
+var vegetation_layer: Node2D
+var _scatter_blockers: Array[Rect2] = []
+
+var plot_nodes: Array[Node2D] = []
+var world_objects: Array[Dictionary] = []
+var npc_visuals: Array[Dictionary] = []
+
+var player: CharacterBody2D
+var hud: CanvasLayer
+var fade_layer: CanvasLayer
+var fade_rect: ColorRect
+
+var nearest_object: Dictionary = {}
+var memory_titles := {
+	"photograph": "A faded photograph of Grandpa and neighbors",
+	"pressed_rose": "A pressed red rose",
+	"wooden_bird": "A carved wooden bird",
+	"grandpa_trowel": "Grandpa's old trowel"
+}
+var autosave_clock := 0.0
+var anim_clock := 0.0
+var is_transitioning := false
+var is_refilling_creek := false
+
+func _ready() -> void:
+	y_sort_enabled = true
+	player = $Player
+	player.z_index = 0
+
+	outdoor_world = Node2D.new()
+	outdoor_world.name = "OutdoorWorld"
+	outdoor_world.y_sort_enabled = true
+	add_child(outdoor_world)
+	player.reparent(outdoor_world)
+	_build_world()
+
+	_build_fade_overlay()
+
+	hud = preload("res://scripts/ui/game_hud.gd").new()
+	add_child(hud)
+	hud.menu_requested.connect(_return_to_menu)
+	hud.sleep_requested.connect(_sleep)
+	hud.interact_requested.connect(_interact)
+
+	GameState.state_changed.connect(_refresh_world)
+	GameState.chapter_changed.connect(_on_chapter_changed)
+	GameState.location_change_requested.connect(_on_location_change_requested)
+
+	if GameState.current_location != "garden" and INTERIOR_SCENES.has(GameState.current_location):
+		_enter_building_immediate(GameState.current_location, GameState.player_position)
+	else:
+		GameState.current_location = "garden"
+		player.global_position = GameState.player_position
+		player.set_camera_bounds(Rect2i(0, 0, 1920, 1280))
+		AudioManager.play_music("festival" if GameState.chapter_index >= 7 else "garden")
+
+	_refresh_world()
+
+	if GameState.is_new_game_launch:
+		GameState.is_new_game_launch = false
+		var chapter: Dictionary = GameState.current_chapter()
+		hud.show_dialogue(
+			"Grandpa's Letter",
+			"Dear gardener,\n\nIf you have come back to the old garden, perhaps you can help it bloom once more. Explore the paths, clear the wild weeds, and visit your neighbors at the Market and Flower Shop.\n\nThe farmhouse, shed, and greenhouse doors are open to you.\n\nWith love,\nGrandpa\n\n" + str(chapter.get("intro", "")),
+			"res://assets/characters/grandfather/grandfather.svg"
+		)
+
+func _build_fade_overlay() -> void:
+	fade_layer = CanvasLayer.new()
+	fade_layer.layer = 50
+	add_child(fade_layer)
+	fade_rect = ColorRect.new()
+	fade_rect.color = Color(0.08, 0.12, 0.09, 0.0)
+	fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fade_layer.add_child(fade_rect)
+
+func _process(delta: float) -> void:
+	anim_clock += delta
+	if is_instance_valid(creek_ripples):
+		creek_ripples.position.x = 960.0 + sin(anim_clock * 1.1) * 18.0
+		creek_ripples.modulate.a = 0.65 + sin(anim_clock * 2.2) * 0.15
+
+	for npc in npc_visuals:
+		if is_instance_valid(npc.sprite):
+			var phase := float(npc.phase)
+			var step_tick := int(anim_clock * 2.4 + phase) % 2
+			npc.sprite.texture = npc.walk_tex if step_tick == 1 else npc.idle_tex
+			npc.sprite.position.y = -24.0 + sin(anim_clock * 2.5 + phase) * 1.4
+
+	if not is_instance_valid(player):
+		return
+	var modal_blocking: bool = is_instance_valid(hud) and hud.is_modal_open()
+	player.movement_locked = modal_blocking or is_transitioning or is_refilling_creek
+	if modal_blocking or is_transitioning:
+		return
+
+	GameState.set_player_position(player.global_position)
+	if GameState.current_location == "garden":
+		_check_landmarks()
+
+	autosave_clock += delta
+	if autosave_clock >= 8.0:
+		autosave_clock = 0.0
+		GameState.save_game()
+
+	_update_interaction_hint()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if is_transitioning:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		var key_ev := event as InputEventKey
+		if key_ev.keycode == KEY_ESCAPE:
+			if is_instance_valid(hud) and hud.is_modal_open():
+				hud._close_modal()
+			elif is_instance_valid(hud):
+				hud.open_pause_menu()
+			get_viewport().set_input_as_handled()
+			return
+		if is_instance_valid(hud) and hud.is_modal_open():
+			return
+		if key_ev.keycode >= KEY_1 and key_ev.keycode <= KEY_8:
+			var slot_idx := key_ev.keycode - KEY_1
+			if GameState.equip_tool_by_slot(slot_idx):
+				AudioManager.play_sfx("interact")
+			get_viewport().set_input_as_handled()
+			return
+		if key_ev.keycode == KEY_Q:
+			if GameState.cycle_selected_seed(1):
+				AudioManager.play_sfx("interact")
+			get_viewport().set_input_as_handled()
+			return
+	if is_instance_valid(hud) and hud.is_modal_open():
+		return
+	if event is InputEventMouseButton and event.pressed:
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
+			if GameState.cycle_equipped_tool(-1):
+				AudioManager.play_sfx("ui_hover")
+			get_viewport().set_input_as_handled()
+			return
+		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			if GameState.cycle_equipped_tool(1):
+				AudioManager.play_sfx("ui_hover")
+			get_viewport().set_input_as_handled()
+			return
+		elif mb.button_index == MOUSE_BUTTON_LEFT:
+			_interact_at_world_click(get_global_mouse_position())
+			get_viewport().set_input_as_handled()
+			return
+	if event.is_action_pressed("interact"):
+		_interact()
+		get_viewport().set_input_as_handled()
+
+func _interact_at_world_click(click_pos: Vector2) -> void:
+	if is_transitioning or is_refilling_creek:
+		return
+	var is_gh := GameState.current_location == "greenhouse" and is_instance_valid(active_interior)
+	var nodes: Array = active_interior.indoor_plots if is_gh else plot_nodes
+	for i in range(nodes.size()):
+		var p_node: Node2D = nodes[i]
+		if is_instance_valid(p_node) and click_pos.distance_to(p_node.global_position) <= 52.0:
+			if player.global_position.distance_to(p_node.global_position) <= 102.0:
+				_use_plot(i, is_gh)
+				return
+	_interact()
+
+func _build_world() -> void:
+	var bg := Sprite2D.new()
+	bg.texture = GARDEN_TEXTURE
+	bg.position = Vector2(960, 640)
+	bg.z_index = -30
+	outdoor_world.add_child(bg)
+
+	var paths := Sprite2D.new()
+	paths.texture = PATH_TEXTURE
+	paths.position = Vector2(960, 640)
+	paths.z_index = -20
+	outdoor_world.add_child(paths)
+
+	# Animated water surface + ambient vegetation sway (visual only).
+	world_fx = preload("res://scripts/world/world_fx.gd").new()
+	world_fx.name = "WorldFx"
+	outdoor_world.add_child(world_fx)
+	world_fx.set_creek_frame(Vector2(0, 20), Vector2(1920, 250))
+
+	# Northern creek
+	var creek := Sprite2D.new()
+	creek.texture = CREEK_TEXTURE
+	creek.position = Vector2(960, 145)
+	creek.z_index = -18
+	outdoor_world.add_child(creek)
+
+	creek_ripples = Sprite2D.new()
+	creek_ripples.texture = CREEK_RIPPLE_TEXTURE
+	creek_ripples.position = Vector2(960, 145)
+	creek_ripples.z_index = -17
+	outdoor_world.add_child(creek_ripples)
+
+	# Vegetation is drawn above the paths but below every sorted prop.
+	vegetation_layer = Node2D.new()
+	vegetation_layer.name = "Vegetation"
+	vegetation_layer.z_index = -12
+	outdoor_world.add_child(vegetation_layer)
+
+	# Keep the full creek impassable now that its decorative bridge is removed.
+	_add_blocker(Vector2(960, 148), Vector2(1920, 90))
+
+	# 3 Visible Creek Refill Markers along south riverbank
+	for cx in [580, 790, 1130]:
+		world_objects.append({
+			"kind": "creek",
+			"id": "creek_" + str(cx),
+			"position": Vector2(cx, 218),
+			"name": "Northern Creek",
+			"visual": null,
+			"label": null
+		})
+
+	# 5 Enterable Buildings (visual + solid footprint + interactive entrance door)
+	_add_building("farmhouse", "Farmhouse", FARMHOUSE_TEXTURE, Vector2(320, 395), Vector2(320, 418), Vector2(204, 124), Vector2(320, 498))
+	_add_building("flower_shop", "Flower Shop", FLOWER_SHOP_TEXTURE, Vector2(270, 745), Vector2(270, 766), Vector2(174, 102), Vector2(270, 836))
+	_add_building("greenhouse", "Greenhouse", GREENHOUSE_TEXTURE, Vector2(1360, 305), Vector2(1360, 326), Vector2(200, 104), Vector2(1360, 396))
+	_add_building("shed", "Storage Shed", SHED_TEXTURE, Vector2(1620, 505), Vector2(1620, 518), Vector2(148, 96), Vector2(1620, 584))
+	_add_building("market", "Village Market", MARKET_TEXTURE, Vector2(1530, 800), Vector2(1530, 818), Vector2(190, 106), Vector2(1530, 895))
+
+	# Varied Orchard & Decorative Trees
+	_add_tree(APPLE_TREE_TEX, Vector2(140, 410), 0.78)
+	_add_tree(APPLE_TREE_TEX, Vector2(1140, 290), 0.72)
+	_add_tree(APPLE_TREE_TEX, Vector2(1785, 740), 0.76)
+	_add_tree(PEAR_TREE_TEX, Vector2(465, 310), 0.72)
+	_add_tree(PEAR_TREE_TEX, Vector2(1700, 360), 0.74)
+	_add_tree(PEAR_TREE_TEX, Vector2(155, 1080), 0.75)
+	_add_tree(FLOWER_TREE_TEX, Vector2(150, 910), 0.78)
+	_add_tree(FLOWER_TREE_TEX, Vector2(1420, 660), 0.74)
+	_add_tree(PINE_TREE_TEX, Vector2(90, 300), 0.74)
+	_add_tree(PINE_TREE_TEX, Vector2(1825, 295), 0.74)
+	_add_tree(PINE_TREE_TEX, Vector2(1820, 1070), 0.76)
+
+	# Decorative Bushes, Rocks, Benches & Perimeter Fences
+	for pos in [Vector2(215, 480), Vector2(455, 505), Vector2(1255, 385), Vector2(1500, 368)]:
+		_add_prop_with_collider(BUSH_FLOWER_TEX, pos, 0.72, Vector2(40, 22))
+	for pos in [Vector2(185, 780), Vector2(360, 780), Vector2(1690, 860), Vector2(1420, 835), Vector2(1070, 95)]:
+		_add_prop_with_collider(BUSH_GREEN_TEX, pos, 0.74, Vector2(40, 22))
+	for pos in [Vector2(340, 220), Vector2(675, 222), Vector2(1290, 220), Vector2(1620, 225), Vector2(485, 945), Vector2(1090, 930)]:
+		_add_prop_with_collider(ROCK_TEX, pos, 0.68, Vector2(38, 22))
+
+	_add_prop_with_collider(BENCH_TEX, Vector2(270, 995), 0.85, Vector2(78, 20))
+	_add_prop_with_collider(BENCH_TEX, Vector2(1338, 706), 0.85, Vector2(78, 20))
+
+	for fx in [120, 240, 1680, 1800]:
+		_add_prop_with_collider(FENCE_H_TEX, Vector2(fx, 1170), 0.90, Vector2(105, 16))
+	for fx in [540, 660, 780, 900, 1020, 1140]:
+		_add_prop_with_collider(FENCE_H_TEX, Vector2(fx, 1170), 0.90, Vector2(105, 16))
+
+	# Side fences so the garden feels enclosed without walling the player in.
+	for fy in [700, 830, 960]:
+		_add_prop_with_collider(FENCE_V_TEX, Vector2(36, fy), 0.86, Vector2(16, 96))
+		_add_prop_with_collider(FENCE_V_TEX, Vector2(1884, fy), 0.86, Vector2(16, 96))
+
+	# Garden dressing: signpost, compost bin, trellis, spare wheelbarrow, birch.
+	_add_prop_with_collider(SIGN_TEX, Vector2(540, 905), 0.92, Vector2(20, 18))
+	_add_prop_with_collider(COMPOST_TEX, Vector2(1185, 968), 0.94, Vector2(60, 26))
+	_add_prop_with_collider(TRELLIS_TEX, Vector2(505, 660), 0.92, Vector2(60, 22))
+	_add_prop_with_collider(BARROW_PROP_TEX, Vector2(1312, 484), 0.86, Vector2(52, 22))
+	_add_tree(TREE_BIRCH_TEX, Vector2(700, 1118), 0.70)
+	_add_tree(TREE_BIRCH_TEX, Vector2(1580, 1118), 0.68)
+
+	# Ground vegetation (deterministic; never on paths, beds or buildings).
+	_scatter_vegetation()
+
+	# Festival Arch (appears when unlocked in Mission 20)
+	# Base-anchored wrapper so the arch sorts by its feet, not its centre.
+	var arch_anchor := Node2D.new()
+	arch_anchor.name = "FestivalArch"
+	arch_anchor.position = Vector2(1220, 580)
+	outdoor_world.add_child(arch_anchor)
+	festival_arch_sprite = Sprite2D.new()
+	festival_arch_sprite.texture = ARCH_TEXTURE
+	festival_arch_sprite.position = Vector2(0, -float(ARCH_TEXTURE.get_height()) * 0.5)
+	festival_arch_sprite.visible = GameState.festival_unlocked or ("festival_arch" in GameState.decorations)
+	arch_anchor.add_child(festival_arch_sprite)
+	for post_x in [-57.0, 57.0]:
+		var post_body := StaticBody2D.new()
+		post_body.position = Vector2(post_x, 0.0)
+		var post_col := CollisionShape2D.new()
+		var post_shape := RectangleShape2D.new()
+		post_shape.size = Vector2(18, 22)
+		post_col.shape = post_shape
+		post_col.disabled = not festival_arch_sprite.visible
+		post_body.add_child(post_col)
+		arch_anchor.add_child(post_body)
+
+	# Outdoor Garden Beds
+	for i in range(mini(GameState.plots.size(), PLOT_POSITIONS.size())):
+		_add_plot(i)
+
+	# Redesigned Water Station (procedural Node2D + GDScript)
+	var water_station_scene: PackedScene = preload("res://scenes/water_station.tscn")
+	var water_station_inst := water_station_scene.instantiate() as Node2D
+	water_station_inst.position = Vector2(1160, 535)
+	water_station_inst.current_water = GameState.water_station_water
+	outdoor_world.add_child(water_station_inst)
+
+	# Weeds (6 patches, Mission 2 requires 3)
+	_add_interactable("weed", "north_weeds", Vector2(420, 445), WEED_TEXTURE, 0.85, "Wild Weeds")
+	_add_interactable("weed", "path_weeds", Vector2(545, 445), WEED_TEXTURE, 0.85, "Wild Weeds")
+	_add_interactable("weed", "tree_weeds", Vector2(1070, 438), WEED_TEXTURE, 0.85, "Wild Weeds")
+	_add_interactable("weed", "flower_weeds", Vector2(425, 735), WEED_TEXTURE, 0.82, "Wild Weeds")
+	_add_interactable("weed", "east_weeds", Vector2(1150, 860), WEED_TEXTURE, 0.82, "Wild Weeds")
+	_add_interactable("weed", "south_weeds", Vector2(835, 965), WEED_TEXTURE, 0.82, "Wild Weeds")
+
+	# Keepsake Memories (4 outdoors + 1 in Farmhouse)
+	_add_interactable("memory", "photograph", Vector2(470, 248), MEMORY_TEXTURE, 0.88, "Faded Photograph")
+	_add_interactable("memory", "pressed_rose", Vector2(205, 960), MEMORY_TEXTURE, 0.88, "Pressed Rose")
+	_add_interactable("memory", "wooden_bird", Vector2(1715, 625), MEMORY_TEXTURE, 0.88, "Wooden Bird")
+	_add_interactable("memory", "grandpa_trowel", Vector2(1430, 415), MEMORY_TEXTURE, 0.88, "Grandpa's Trowel")
+
+	# Memory Lantern Decoration Sites
+	_add_interactable("decoration", "lantern_west", Vector2(445, 585), LANTERN_TEXTURE, 0.72, "Lantern Spot")
+	_add_interactable("decoration", "lantern_flower", Vector2(395, 970), LANTERN_TEXTURE, 0.72, "Lantern Spot")
+	_add_interactable("decoration", "lantern_plaza", Vector2(1188, 762), LANTERN_TEXTURE, 0.72, "Lantern Spot")
+	_add_interactable("decoration", "lantern_market", Vector2(1380, 900), LANTERN_TEXTURE, 0.72, "Lantern Spot")
+
+	# 4 Distinct NPCs. Villagers are placed around the edges of their square
+	# so the walkable centre (and the player's approach) stays clear.
+	_add_npc("rowan", "Elder Rowan", Vector2(1128, 742),
+		preload("res://assets/characters/villagers/elder_rowan.svg"),
+		preload("res://assets/characters/villagers/elder_rowan_walk.svg"))
+	_add_npc("tessa", "Tessa · Flower Seller", Vector2(356, 892),
+		preload("res://assets/characters/villagers/tessa_flower_seller.svg"),
+		preload("res://assets/characters/villagers/tessa_walk.svg"))
+	_add_npc("eli", "Eli · Farmer", Vector2(1135, 438),
+		preload("res://assets/characters/villagers/farmer_eli.svg"),
+		preload("res://assets/characters/villagers/farmer_eli_walk.svg"))
+	_add_npc("mara", "Mara · Market Vendor", Vector2(1436, 948),
+		preload("res://assets/characters/villagers/mara.svg"),
+		preload("res://assets/characters/villagers/mara_walk.svg"))
+
+	# --- Plaza dressing: a cobbled ring with a flower bed, purely decorative ---
+	_add_plaza_dressing()
+
+	_build_boundaries()
+
+
+## Village gathering plaza: a paved cobble disc with a kerb and border
+## flowers. Purely decorative — no colliders, so the plaza stays walkable.
+func _add_plaza_dressing() -> void:
+	if not is_instance_valid(vegetation_layer):
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0x5EED
+	var center := Vector2(1224, 708)
+	var radius := Vector2(104.0, 66.0)
+
+	# --- Paved disc: one baked cobble texture, not loose rock sprites ---
+	var paving := Node2D.new()
+	paving.name = "PlazaPaving"
+	vegetation_layer.add_child(paving)
+
+	var disc := Sprite2D.new()
+	disc.texture = PLAZA_COBBLE_TEX
+	disc.position = center
+	disc.scale = Vector2((radius.x * 2.0 + 26.0) / 256.0, (radius.y * 2.0 + 20.0) / 176.0)
+	paving.add_child(disc)
+
+	# Border flowers just outside the kerb (kept off the main avenues).
+	for i in range(16):
+		var angle := TAU * (float(i) + 0.5) / 16.0
+		var p := center + Vector2(cos(angle) * (radius.x + 22.0), sin(angle) * (radius.y + 20.0))
+		if _scatter_blocked(p):
+			continue
+		var flower := Sprite2D.new()
+		flower.texture = VEG_CLOVER
+		flower.position = p
+		flower.scale = Vector2.ONE * rng.randf_range(0.6, 0.85)
+		flower.flip_h = rng.randf() < 0.5
+		paving.add_child(flower)
+		if is_instance_valid(world_fx):
+			world_fx.add_sway(flower, 0.03, rng.randf_range(0.9, 1.4), rng.randf() * TAU)
+
+	# Creekside dressing: reeds and pebbles along the south bank path.
+	var bank := Node2D.new()
+	bank.name = "CreekDressing"
+	vegetation_layer.add_child(bank)
+	for x in [360.0, 430.0, 690.0, 1030.0, 1240.0, 1330.0, 1600.0]:
+		var reed := Sprite2D.new()
+		reed.texture = VEG_TUFT_TALL
+		reed.position = Vector2(x, 246.0)
+		reed.scale = Vector2(1.15, 1.05)
+		reed.modulate = Color(0.88, 0.95, 0.82, 0.95)
+		bank.add_child(reed)
+		if is_instance_valid(world_fx):
+			world_fx.add_sway(reed, 0.04, 1.2, rng.randf() * TAU)
+		var pebble := Sprite2D.new()
+		pebble.texture = VEG_ROCK_SMALL
+		pebble.position = Vector2(x + 26.0, 252.0)
+		pebble.scale = Vector2.ONE * rng.randf_range(0.35, 0.5)
+		bank.add_child(pebble)
+
+func _add_building(building_id: String, caption: String, texture: Texture2D, visual_at: Vector2, collision_at: Vector2, collision_size: Vector2, door_at: Vector2) -> void:
+	var base_y := collision_at.y + collision_size.y * 0.5
+	var anchor := Node2D.new()
+	anchor.position = Vector2(visual_at.x, base_y)
+	var sprite := Sprite2D.new()
+	sprite.texture = texture
+	sprite.position = Vector2(0, visual_at.y - base_y)
+	anchor.add_child(sprite)
+	outdoor_world.add_child(anchor)
+	if is_instance_valid(world_fx):
+		world_fx.add_contact_shadow(anchor, Vector2(0, 6), Vector2(collision_size.x * 1.5, 54), 0.7)
+	_add_blocker(collision_at, collision_size)
+
+	var label := _world_label(caption, visual_at + Vector2(-75, -132))
+	world_objects.append({
+		"kind": "door",
+		"id": building_id,
+		"caption": caption,
+		"name": caption,
+		"position": door_at,
+		"visual": anchor,
+		"label": label
+	})
+
+func _add_tree(texture: Texture2D, base_at: Vector2, scale_value: float) -> void:
+	var anchor := Node2D.new()
+	anchor.position = base_at
+	var sprite := Sprite2D.new()
+	sprite.texture = texture
+	sprite.scale = Vector2.ONE * scale_value
+	sprite.position.y = -float(texture.get_height()) * scale_value * 0.45
+	anchor.add_child(sprite)
+	outdoor_world.add_child(anchor)
+	_add_blocker(base_at + Vector2(0, -4), Vector2(26, 20))
+	if is_instance_valid(world_fx):
+		world_fx.add_sway(sprite, 0.006, 0.75, randf() * TAU)
+
+
+## Deterministic decorative scatter. Nothing here registers colliders or
+## touches gameplay state; it exists purely so the meadow never reads as a
+## flat green sheet. Placement avoids paths, beds and building footprints.
+func _scatter_vegetation() -> void:
+	if not is_instance_valid(vegetation_layer):
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 0xC0FFEE
+	var placed := 0
+	var attempts := 0
+	while placed < 420 and attempts < 4000:
+		attempts += 1
+		var p := Vector2(rng.randf_range(24.0, 1896.0), rng.randf_range(210.0, 1256.0))
+		if _scatter_blocked(p):
+			continue
+		var roll := rng.randf()
+		var tex: Texture2D = VEG_TUFT_SMALL
+		var sc := rng.randf_range(0.55, 1.05)
+		var sway := 0.02
+		if roll > 0.86:
+			tex = VEG_TUFT_TALL
+			sc = rng.randf_range(0.5, 0.9)
+			sway = 0.035
+		elif roll > 0.78:
+			tex = VEG_CLOVER
+			sc = rng.randf_range(0.6, 1.0)
+		elif roll > 0.72:
+			tex = VEG_LEAVES
+			sc = rng.randf_range(0.5, 0.9)
+		elif roll > 0.69:
+			tex = VEG_ROCK_SMALL
+			sc = rng.randf_range(0.5, 0.85)
+		var spr := Sprite2D.new()
+		spr.texture = tex
+		spr.position = p
+		spr.scale = Vector2.ONE * sc
+		spr.flip_h = rng.randf() < 0.5
+		spr.modulate = Color(1, 1, 1, rng.randf_range(0.72, 1.0))
+		vegetation_layer.add_child(spr)
+		if is_instance_valid(world_fx) and tex != VEG_ROCK_SMALL:
+			world_fx.add_sway(spr, sway, rng.randf_range(0.7, 1.5), rng.randf() * TAU)
+		placed += 1
+
+
+func _scatter_blocked(p: Vector2) -> bool:
+	for rect in NO_SCATTER_RECTS:
+		if rect.has_point(p):
+			return true
+	for segment in NO_SCATTER_PATHS:
+		var a: Vector2 = segment[0]
+		var b: Vector2 = segment[1]
+		if _distance_to_segment(p, a, b) < 52.0:
+			return true
+	return false
+
+
+func _distance_to_segment(p: Vector2, a: Vector2, b: Vector2) -> float:
+	var ab := b - a
+	var length_sq := ab.length_squared()
+	if length_sq < 0.001:
+		return p.distance_to(a)
+	var t := clampf((p - a).dot(ab) / length_sq, 0.0, 1.0)
+	return p.distance_to(a + ab * t)
+
+func _add_prop_with_collider(texture: Texture2D, base_at: Vector2, scale_value: float, col_size: Vector2) -> void:
+	var anchor := Node2D.new()
+	anchor.position = base_at
+	var sprite := Sprite2D.new()
+	sprite.texture = texture
+	sprite.scale = Vector2.ONE * scale_value
+	sprite.position.y = -float(texture.get_height()) * scale_value * 0.35
+	anchor.add_child(sprite)
+	outdoor_world.add_child(anchor)
+	if is_instance_valid(world_fx):
+		world_fx.add_contact_shadow(anchor, Vector2(0, 2), Vector2(col_size.x * 1.7, 26), 0.55)
+	_add_blocker(base_at, col_size)
+
+func _add_plot(index: int) -> void:
+	if index < 0 or index >= PLOT_POSITIONS.size():
+		return
+	var plot := PLOT_SCENE.instantiate() as Node2D
+	plot.position = PLOT_POSITIONS[index]
+	plot.z_index = 0
+	plot.set("plot_index", index)
+	plot.set("is_greenhouse", false)
+	outdoor_world.add_child(plot)
+	plot_nodes.append(plot)
+
+func _add_interactable(kind: String, object_id: String, at: Vector2, texture: Texture2D, scale_val: float, caption: String) -> void:
+	# Base-anchored so the item Y-sorts by its feet (consistent with every
+	# other world prop), instead of sorting by the sprite's centre.
+	var anchor := Node2D.new()
+	anchor.position = at
+	var sprite := Sprite2D.new()
+	sprite.texture = texture
+	sprite.scale = Vector2.ONE * scale_val
+	sprite.position.y = -float(texture.get_height()) * scale_val * 0.42
+	anchor.add_child(sprite)
+	outdoor_world.add_child(anchor)
+	if is_instance_valid(world_fx):
+		world_fx.add_contact_shadow(anchor, Vector2(0, 0), Vector2(46, 20), 0.42)
+	var label := _world_label(caption, at + Vector2(-75, -46))
+	world_objects.append({"kind": kind, "id": object_id, "name": caption, "position": at, "visual": anchor, "label": label})
+
+func _find_memory(memory_id: String) -> void:
+	var already_found := memory_id in GameState.found_memories
+	if not already_found:
+		GameState.collect_memory(memory_id)
+	hud.show_dialogue("A Garden Keepsake", str(memory_titles.get(memory_id, "A cherished memory from Grandpa's garden.")), "res://assets/characters/grandfather/grandfather.svg")
+
+func _talk_to_npc(npc_id: String) -> void:
+	# Check villager requests first when eligible
+	if npc_id == "mara" and GameState.mission_index >= 11 and "mara" not in GameState.completed_requests:
+		if GameState.fulfill_villager_request("mara"):
+			AudioManager.play_sfx("quest")
+			hud.show_dialogue("Mara", "Fresh strawberries! Thank you so much — here is 30 coins for your trouble. The festival baskets will be wonderful!", "res://assets/characters/villagers/mara.svg")
+			return
+		elif GameState.mission_index >= 11:
+			GameState.talk_to("mara")
+			hud.show_dialogue("Mara", "Could you bring me 2 strawberries when you harvest some? I'll gladly pay 30 coins and prepare festival baskets!", "res://assets/characters/villagers/mara.svg")
+			return
+
+	if npc_id == "tessa" and GameState.mission_index >= 11 and "tessa" not in GameState.completed_requests:
+		if GameState.fulfill_villager_request("tessa"):
+			AudioManager.play_sfx("quest")
+			hud.show_dialogue("Tessa", "What a gorgeous red rose! Here is 35 coins — it will be the centerpiece of the flower display.", "res://assets/characters/villagers/tessa_flower_seller.svg")
+			return
+		elif GameState.mission_index >= 11:
+			GameState.talk_to("tessa")
+			hud.show_dialogue("Tessa", "I'm looking for 1 fresh rose for a village bouquet. Bring one by whenever you grow it and I'll reward you with 35 coins!", "res://assets/characters/villagers/tessa_flower_seller.svg")
+			return
+
+	if npc_id == "eli" and GameState.mission_index >= 11 and "eli" not in GameState.completed_requests:
+		if GameState.fulfill_villager_request("eli"):
+			AudioManager.play_sfx("quest")
+			hud.show_dialogue("Eli", "Hearty potatoes! Just what I needed for the harvest stew. Take these 30 coins!", "res://assets/characters/villagers/farmer_eli.svg")
+			return
+		elif GameState.mission_index >= 11:
+			GameState.talk_to("eli")
+			hud.show_dialogue("Eli", "If you grow 2 potatoes, bring them over — I'm making stew for the village and will gladly pay 30 coins!", "res://assets/characters/villagers/farmer_eli.svg")
+			return
+
+	GameState.talk_to(npc_id)
+	var texts := {
+		"mara": "Welcome! Step inside the Village Market anytime to buy seeds or sell your fresh harvest and cooked dishes.",
+		"rowan": "The garden keeps our finest memories. Take your time exploring the creek, greenhouse, and farmhouse.",
+		"eli": "Collect creek water in your bucket, then pour it into the Water Station beside the garden. Draw from the station with your Watering Can. Watered crops grow overnight when you sleep.",
+		"tessa": "Come visit my Flower Shop in the southwest courtyard! Sunflowers and roses bring warmth to every corner."
+	}
+	if GameState.mission_index == 19 and npc_id == "rowan":
+		texts["rowan"] = "Look at the glowing lanterns and flowers! The Grand Garden Festival has begun — claim your final mission reward!"
+	var portraits := {
+		"mara": "res://assets/characters/villagers/mara.svg",
+		"rowan": "res://assets/characters/villagers/elder_rowan.svg",
+		"eli": "res://assets/characters/villagers/farmer_eli.svg",
+		"tessa": "res://assets/characters/villagers/tessa_flower_seller.svg"
+	}
+	hud.show_dialogue(str(npc_id).capitalize(), str(texts.get(npc_id, "The villager smiles warmly.")), str(portraits.get(npc_id, "")))
+
+# --- Building Enter / Exit Transitions ---
+
+func _on_location_change_requested(target_location: String) -> void:
+	if target_location == "garden":
+		exit_to_garden()
+	elif INTERIOR_SCENES.has(target_location):
+		enter_building(target_location)
+
+func enter_building(building_id: String) -> void:
+	if is_transitioning or not INTERIOR_SCENES.has(building_id):
+		return
+	if GameState.current_location == "garden":
+		GameState.outdoor_position = player.global_position
+	is_transitioning = true
+	AudioManager.play_sfx("door")
+	var tween := create_tween()
+	tween.tween_property(fade_rect, "color:a", 1.0, 0.18)
+	await tween.finished
+	_enter_building_immediate(building_id, Vector2.ZERO)
+	var tween_in := create_tween()
+	tween_in.tween_property(fade_rect, "color:a", 0.0, 0.18)
+	await tween_in.finished
+	is_transitioning = false
+
+func _enter_building_immediate(building_id: String, override_pos: Vector2) -> void:
+	if player.get_parent() == outdoor_world:
+		player.reparent(self)
+	if outdoor_world.get_parent() == self:
+		remove_child(outdoor_world)
+	if is_instance_valid(active_interior):
+		active_interior.queue_free()
+		active_interior = null
+
+	var scene := load(INTERIOR_SCENES[building_id]) as PackedScene
+	active_interior = scene.instantiate() as InteriorRoom
+	add_child(active_interior)
+	move_child(active_interior, 0)
+	player.reparent(active_interior)
+
+	GameState.current_location = building_id
+	var target_pos := override_pos if override_pos != Vector2.ZERO else active_interior.spawn_position
+	player.global_position = target_pos
+	GameState.player_position = target_pos
+	_apply_room_camera_bounds(active_interior.room_size)
+	GameState.mark_building_visited(building_id)
+	AudioManager.play_music("interior")
+	GameState.save_game()
+	_refresh_world()
+
+func exit_to_garden() -> void:
+	if is_transitioning or GameState.current_location == "garden":
+		return
+	is_transitioning = true
+	AudioManager.play_sfx("door")
+	var tween := create_tween()
+	tween.tween_property(fade_rect, "color:a", 1.0, 0.18)
+	await tween.finished
+	_exit_to_garden_immediate()
+	var tween_in := create_tween()
+	tween_in.tween_property(fade_rect, "color:a", 0.0, 0.18)
+	await tween_in.finished
+	is_transitioning = false
+
+func _exit_to_garden_immediate() -> void:
+	if is_instance_valid(active_interior):
+		if player.get_parent() == active_interior:
+			player.reparent(self)
+		active_interior.queue_free()
+		active_interior = null
+	if outdoor_world.get_parent() != self:
+		add_child(outdoor_world)
+		move_child(outdoor_world, 0)
+	if player.get_parent() != outdoor_world:
+		player.reparent(outdoor_world)
+	GameState.current_location = "garden"
+	player.global_position = GameState.outdoor_position
+	GameState.player_position = GameState.outdoor_position
+	player.set_camera_bounds(Rect2i(0, 0, 1920, 1280))
+	AudioManager.play_music("festival" if GameState.chapter_index >= 7 else "garden")
+	GameState.save_game()
+	_refresh_world()
+
+func _apply_room_camera_bounds(room_size: Vector2) -> void:
+	var left := mini(0, int((room_size.x - 1280.0) * 0.5))
+	var right := maxi(int(room_size.x), int((room_size.x + 1280.0) * 0.5))
+	var top := mini(0, int((room_size.y - 720.0) * 0.5))
+	var bottom := maxi(int(room_size.y), int((room_size.y + 720.0) * 0.5))
+	player.set_camera_bounds(Rect2i(left, top, right - left, bottom - top))
+
+func _sleep() -> void:
+	GameState.advance_day()
+	GameState.save_game()
+
+func _on_chapter_changed(index: int) -> void:
+	if GameState.current_location == "garden":
+		AudioManager.play_music("festival" if index >= 7 else "garden")
+
+func _return_to_menu() -> void:
+	GameState.set_player_position(player.global_position)
+	GameState.save_game()
+	get_tree().change_scene_to_file(MENU_SCENE)
+
+func _exit_tree() -> void:
+	if is_instance_valid(outdoor_world) and outdoor_world.get_parent() == null:
+		outdoor_world.free()

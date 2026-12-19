@@ -1,0 +1,1538 @@
+{
+  "missions": [
+    {
+      "title": "A Small Helping Hand",
+      "description": "Eli the farmer needs help: gather 3 piles of fallen leaves south of the farmhouse and bring them to him. You start with no coins — this chore earns your first ones and the reward tops up your purse so you can buy a seed and tools.",
+      "objectives": [
+        {
+          "event": "village_chore",
+          "target": "leaves",
+          "amount": 1,
+          "label": "Gather 3 fallen-leaf piles and turn them in to Eli"
+        }
+      ],
+      "reward_coins": 20,
+      "reward_xp": 10,
+      "unlock_text": "Earned your first coins! Visit the Village Market to buy a seed.",
+      "id": "m01_first_carrots",
+      "chapter": 0,
+      "guide": {
+        "steps": [
+          "Walk to the farmhouse lawn (northwest) and press E on 3 fallen-leaf piles.",
+          "Bring them to Eli the farmer (east of the central beds) and press E to turn them in for 15 coins.",
+          "Open Missions and claim the reward (+20 coins). Together with Eli's 15 coins you now have 35 coins."
+        ]
+      }
+    },
+    {
+      "title": "My First Purchase",
+      "description": "Walk to the Village Market (southeast) and buy your first seed. Completing this mission unlocks the Hand Trowel (15), Watering Can (5), Water Bucket (10) and Harvest Basket (20) for purchase at the Market — the reward covers the whole starter kit.",
+      "objectives": [
+        {
+          "event": "obtain_seed",
+          "target": "carrot_seed",
+          "amount": 1,
+          "label": "Buy a carrot seed at the Market"
+        },
+        {
+          "event": "visit_building",
+          "target": "market",
+          "amount": 1,
+          "label": "Visit the Village Market"
+        }
+      ],
+      "reward_coins": 40,
+      "reward_xp": 10,
+      "unlock_text": "Hand Trowel, Watering Can, Water Bucket, and Harvest Basket are now available at the Village Market!",
+      "unlock_tools": [
+        "hand_trowel",
+        "watering_can",
+        "water_bucket",
+        "harvest_basket"
+      ],
+      "id": "m02_second_sowing",
+      "chapter": 0,
+      "guide": {
+        "steps": [
+          "Walk to the Village Market (southeast) and enter to buy your first seed.",
+          "Open the Market Shop → Seeds & Supplies → buy 1 Carrot Seed (5 coins).",
+          "Claim the reward: this unlocks the 4 starter tools for purchase at the Market (Hand Trowel 15, Watering Can 5, Water Bucket 10, Harvest Basket 20 = 50 coins).",
+          "Claim the reward (+40 coins). You now have 70 coins — the whole starter kit costs 50 coins, so buy all four at the Market before Mission 3."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "water_bucket",
+          "harvest_basket"
+        ],
+        "seeds": [
+          "carrot_seed"
+        ]
+      }
+    },
+    {
+      "title": "The First Garden",
+      "description": "Plant the carrot you bought in a prepared bed with your Hand Trowel, then water it with your Watering Can.",
+      "objectives": [
+        {
+          "event": "plant",
+          "target": "carrot",
+          "amount": 1,
+          "label": "Plant 1 carrot"
+        },
+        {
+          "event": "water",
+          "target": "any",
+          "amount": 1,
+          "label": "Water the carrot"
+        }
+      ],
+      "reward_coins": 15,
+      "reward_xp": 15,
+      "unlock_text": "Your first crop is growing. Water it daily and wait for harvest time.",
+      "id": "m03_clean_garden",
+      "chapter": 0,
+      "guide": {
+        "steps": [
+          "Equip the Hand Trowel (slot 4), select Carrot Seeds and press E on a prepared garden bed to plant.",
+          "Equip the Water Bucket (slot 1), fill it at the Northern Creek stairs, then pour it into the Water Station beside the beds.",
+          "Equip the Watering Can (slot 2) and press E on the station to fill it.",
+          "Press E on the planted carrot to water it. Then sleep in the Farmhouse bed to grow the crop."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "water_bucket"
+        ]
+      }
+    },
+    {
+      "title": "Patience Pays Off",
+      "description": "Keep watering until the carrot is ripe, then harvest it with your Harvest Basket. Watch the basket weight — heavy harvests fill it fast!",
+      "objectives": [
+        {
+          "event": "harvest",
+          "target": "carrot",
+          "amount": 1,
+          "label": "Harvest 1 ripe carrot"
+        }
+      ],
+      "reward_coins": 20,
+      "reward_xp": 15,
+      "unlock_text": "First harvest! Sell it at the Market to earn your second income.",
+      "id": "m04_mixed_beds",
+      "chapter": 0,
+      "guide": {
+        "steps": [
+          "Keep watering the carrot every day (sleep at the Farmhouse to advance the day) until it is ready to harvest.",
+          "Equip the Harvest Basket (slot 7) and press E on the ripe carrot.",
+          "Claim the reward — the basket carries 10 kg, so heavy crops fill it fast."
+        ],
+        "tools": [
+          "harvest_basket"
+        ]
+      }
+    },
+    {
+      "title": "My First Customer",
+      "description": "Sell harvested vegetables to the Crop Buyer at the Market. This unlocks the Garden Shovel, Tomato seeds, and Potato seeds for purchase at the Market.",
+      "objectives": [
+        {
+          "event": "sell",
+          "target": "vegetable",
+          "amount": 1,
+          "label": "Sell 1 vegetable at the Market"
+        }
+      ],
+      "reward_coins": 25,
+      "reward_xp": 20,
+      "unlock_tools": [
+        "garden_shovel"
+      ],
+      "unlock_crops": [
+        "tomato",
+        "potato"
+      ],
+      "unlock_text": "Garden Shovel, Tomato seeds, and Potato seeds are now available at the Village Market!",
+      "id": "m05_market_delivery",
+      "chapter": 0,
+      "guide": {
+        "steps": [
+          "Enter the Village Market and open Bram's Crop Stand (Sell Harvest).",
+          "Sell your harvested carrot (11 coins).",
+          "Claim the reward: the Garden Shovel (30 coins), Tomato Seeds (10) and Potato Seeds (8) unlock at the Market. Buy the Shovel, then Tomato and Potato seeds."
+        ],
+        "tools": [
+          "garden_shovel"
+        ]
+      }
+    },
+    {
+      "id": "m06_cabbage_patch",
+      "chapter": 1,
+      "title": "Clear the Weeds",
+      "description": "Equip your Garden Shovel and remove 3 wild weed patches for coins.",
+      "objectives": [
+        {
+          "event": "clear_weeds",
+          "target": "weed",
+          "amount": 3,
+          "label": "Remove 3 weed patches with Shovel"
+        }
+      ],
+      "reward_coins": 30,
+      "reward_xp": 25,
+      "unlock_crops": [
+        "tomato",
+        "potato"
+      ],
+      "unlock_text": "Tomato seeds and Potato seeds are now available at the Village Market!",
+      "guide": {
+        "steps": [
+          "Equip the Garden Shovel (slot 3) and clear 3 wild weed patches around the garden.",
+          "Each weed patch pays 2–4 coins. Claim the reward.",
+          "Tip: keep at least 10 coins to buy a Tomato seed next (Potato is 8)."
+        ],
+        "tools": [
+          "garden_shovel"
+        ]
+      }
+    },
+    {
+      "id": "m07_flowers_bloom",
+      "chapter": 1,
+      "title": "Variety in the Soil",
+      "description": "Plant 2 tomatoes and 2 potatoes, and water all 4 planted crops.",
+      "objectives": [
+        {
+          "event": "plant",
+          "target": "tomato",
+          "amount": 2,
+          "label": "Plant 2 tomatoes"
+        },
+        {
+          "event": "plant",
+          "target": "potato",
+          "amount": 2,
+          "label": "Plant 2 potatoes"
+        },
+        {
+          "event": "water",
+          "target": "any",
+          "amount": 4,
+          "label": "Water 4 crops"
+        }
+      ],
+      "reward_coins": 40,
+      "reward_xp": 30,
+      "unlock_text": "Mixed vegetable beds thriving",
+      "guide": {
+        "steps": [
+          "Buy 2 Tomato Seeds and 2 Potato Seeds at the Market.",
+          "With the Hand Trowel equipped, plant them in 4 prepared beds (spent beds from earlier harvests are still free — no rake needed yet).",
+          "Water all 4 crops with the Watering Can. Claim the reward."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can"
+        ],
+        "seeds": [
+          "tomato_seed",
+          "potato_seed"
+        ]
+      }
+    },
+    {
+      "id": "m08_helpful_neighbor",
+      "chapter": 1,
+      "title": "Village Market Delivery",
+      "description": "Harvest 4 crops, visit the Village Market, and sell 3 vegetables to the Crop Buyer. This unlocks Cabbage, Sunflower and Rose seeds — plus the Garden Rake for purchase.",
+      "objectives": [
+        {
+          "event": "harvest",
+          "target": "any",
+          "amount": 4,
+          "label": "Harvest 4 crops"
+        },
+        {
+          "event": "visit_building",
+          "target": "market",
+          "amount": 1,
+          "label": "Visit the Village Market"
+        },
+        {
+          "event": "sell",
+          "target": "vegetable",
+          "amount": 3,
+          "label": "Sell 3 vegetables at the Market"
+        }
+      ],
+      "reward_coins": 50,
+      "reward_xp": 35,
+      "unlock_crops": [
+        "cabbage",
+        "sunflower",
+        "rose"
+      ],
+      "unlock_text": "Cabbage seeds, Sunflower seeds, Rose seeds and the Garden Rake are now available at the Village Market! Buy the rake (30 coins) before Mission 9 — spent beds need raking.",
+      "guide": {
+        "steps": [
+          "Water and sleep until the tomatoes and potatoes are ripe, then harvest 4 crops with the Harvest Basket.",
+          "Visit the Village Market and sell 3 vegetables to Bram (tomatoes sell for 23, potatoes for 18).",
+          "Claim the reward: Cabbage, Sunflower and Rose seeds unlock, and so does the Garden Rake (30 coins).",
+          "BUY THE GARDEN RAKE at the Market right now — after this harvest some beds are spent soil and only the rake can refresh them (Mission 9 needs 4 prepared beds)."
+        ],
+        "tools": [
+          "harvest_basket",
+          "garden_rake"
+        ]
+      },
+      "unlock_tools": [
+        "garden_rake"
+      ]
+    },
+    {
+      "id": "m09_water_stream",
+      "chapter": 1,
+      "title": "The Cabbage Patch",
+      "description": "Rake spent beds with your Garden Rake, buy 4 Cabbage seeds at the Village Market, plant them, and harvest 4 cabbages.",
+      "objectives": [
+        {
+          "event": "obtain_seed",
+          "target": "cabbage_seed",
+          "amount": 4,
+          "label": "Buy 4 cabbage seeds"
+        },
+        {
+          "event": "plant",
+          "target": "cabbage",
+          "amount": 4,
+          "label": "Plant 4 cabbages"
+        },
+        {
+          "event": "harvest",
+          "target": "cabbage",
+          "amount": 4,
+          "label": "Harvest 4 cabbages"
+        }
+      ],
+      "reward_coins": 55,
+      "reward_xp": 40,
+      "unlock_tools": [],
+      "unlock_text": "Four cabbages harvested — the Vegetable Gang is impressed!",
+      "guide": {
+        "steps": [
+          "Equip the Garden Rake (slot 5) and press E on any spent (muddy) bed to refresh its soil.",
+          "Buy 4 Cabbage Seeds at the Market (8 coins each).",
+          "With the Hand Trowel equipped, plant 4 cabbages in prepared beds, water them daily, sleep, then harvest 4 with the Harvest Basket.",
+          "Cabbages weigh 2 kg and a ground bed yields 2 per harvest (4 kg) — sell between harvests if your basket fills up. Claim the reward."
+        ],
+        "tools": [
+          "garden_rake",
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket"
+        ],
+        "seeds": [
+          "cabbage_seed"
+        ]
+      }
+    },
+    {
+      "id": "m10_bigger_harvest",
+      "chapter": 1,
+      "title": "Flowers in Bloom",
+      "description": "Plant 2 sunflowers, harvest 2 flowers, and sell 2 flowers.",
+      "objectives": [
+        {
+          "event": "plant",
+          "target": "sunflower",
+          "amount": 2,
+          "label": "Plant 2 sunflowers"
+        },
+        {
+          "event": "harvest",
+          "target": "flower",
+          "amount": 2,
+          "label": "Harvest 2 flowers"
+        },
+        {
+          "event": "sell",
+          "target": "flower",
+          "amount": 2,
+          "label": "Sell 2 flowers"
+        }
+      ],
+      "reward_coins": 60,
+      "reward_xp": 45,
+      "unlock_crops": [
+        "strawberry"
+      ],
+      "unlock_decorations": true,
+      "unlock_text": "Strawberry seeds and Garden Decorations are now available at the Village Market!",
+      "guide": {
+        "steps": [
+          "Buy 2 Sunflower Seeds (12 coins each) at the Market (Tessa's Flower Shop also sells them).",
+          "Plant them in 2 prepared beds, water daily, sleep, then harvest 2 flowers with the Harvest Basket.",
+          "Sell 2 flowers at Bram's Crop Stand. Claim the reward: Strawberry seeds and Garden Decorations unlock."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ],
+        "seeds": [
+          "sunflower_seed"
+        ]
+      }
+    },
+    {
+      "id": "m11_weed_patrol",
+      "chapter": 2,
+      "title": "A Helpful Neighbor",
+      "description": "Greet 3 villagers and complete 1 villager request.",
+      "objectives": [
+        {
+          "event": "talk",
+          "target": "unique_villager",
+          "amount": 3,
+          "label": "Talk to 3 villagers"
+        },
+        {
+          "event": "villager_request",
+          "target": "any",
+          "amount": 1,
+          "label": "Complete 1 villager request"
+        }
+      ],
+      "reward_coins": 65,
+      "reward_xp": 45,
+      "unlock_text": "Neighbors' trust earned",
+      "guide": {
+        "steps": [
+          "Talk to 3 different villagers: Mara (Market), Tessa (Flower Shop / Flower Court) and Eli (garden).",
+          "Complete 1 villager request: Mara asks for 2 Strawberries, Tessa asks for 1 Rose, Eli asks for 2 Potatoes.",
+          "Strawberry seeds unlock after Mission 10 — buy 2 (15 coins each), grow and harvest them, then give them to Mara (+30 coins, +30 XP).",
+          "Claim the reward."
+        ],
+        "seeds": [
+          "strawberry_seed"
+        ]
+      }
+    },
+    {
+      "id": "m12_beautiful_garden",
+      "chapter": 2,
+      "title": "The Water Stream",
+      "description": "Collect creek water with your Water Bucket and water 6 crops.",
+      "objectives": [
+        {
+          "event": "refill_creek",
+          "target": "creek",
+          "amount": 1,
+          "label": "Collect creek water with Water Bucket"
+        },
+        {
+          "event": "water",
+          "target": "any",
+          "amount": 6,
+          "label": "Water 6 crops"
+        }
+      ],
+      "reward_coins": 70,
+      "reward_xp": 50,
+      "unlock_crops": [
+        "lettuce",
+        "cucumber"
+      ],
+      "unlock_text": "Lettuce seeds and Cucumber seeds are now available at the Village Market!",
+      "guide": {
+        "steps": [
+          "Equip the Water Bucket at the Northern Creek stairs to collect creek water, then pour it into the Water Station beside the beds.",
+          "Plant 6 of any crop you own (Carrot seeds are cheapest at 5 coins each) in prepared beds — rake spent beds first if needed.",
+          "Water 6 crops with the Watering Can drawn from the station. Claim the reward: Lettuce and Cucumber seeds unlock."
+        ],
+        "tools": [
+          "water_bucket",
+          "watering_can",
+          "hand_trowel",
+          "garden_rake"
+        ],
+        "seeds": [
+          "carrot_seed"
+        ]
+      }
+    },
+    {
+      "title": "Pots & Beds",
+      "description": "Terracotta pots suit small crops (carrots, lettuce, berries, tomatoes) — they grow a little slower but save bed space. They cannot grow large crops. Buy 2 pots (10 coins each), grow 2 crops in pots and 2 directly in garden beds to compare.",
+      "objectives": [
+        {
+          "event": "plant_pot",
+          "target": "any",
+          "amount": 2,
+          "label": "Grow 2 crops in terracotta pots"
+        },
+        {
+          "event": "plant",
+          "target": "any",
+          "amount": 2,
+          "label": "Plant 2 crops in garden beds"
+        }
+      ],
+      "reward_coins": 80,
+      "reward_xp": 60,
+      "unlock_crops": [
+        "eggplant",
+        "corn"
+      ],
+      "unlock_text": "Eggplant seeds and Corn seeds are now available at the Village Market!",
+      "id": "m13_seed_investment",
+      "chapter": 2,
+      "guide": {
+        "steps": [
+          "Buy 2 Terracotta Plant Pots (10 coins each) at the Market — pots only suit small crops (carrot, lettuce, berries, tomato).",
+          "Equip a plant pot (slot 8/9) and press E on 2 empty prepared beds to place them; then plant pot-suitable seeds in the pots.",
+          "Plant 2 more crops directly in ordinary garden beds.",
+          "Water everything, sleep and tend them. Claim the reward: Eggplant (10) and Corn (12) seeds unlock."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "plant_pot"
+        ],
+        "items": [
+          "plant_pot"
+        ],
+        "seeds": [
+          "carrot_seed"
+        ]
+      }
+    },
+    {
+      "id": "m14_market_earnings",
+      "chapter": 2,
+      "title": "Market Pantry",
+      "description": "Harvest 6 vegetables and sell 5 vegetables at the Village Market.",
+      "objectives": [
+        {
+          "event": "harvest",
+          "target": "vegetable",
+          "amount": 6,
+          "label": "Harvest 6 vegetables"
+        },
+        {
+          "event": "sell",
+          "target": "vegetable",
+          "amount": 5,
+          "label": "Sell 5 vegetables"
+        }
+      ],
+      "reward_coins": 75,
+      "reward_xp": 55,
+      "unlock_text": "Village pantry supplied",
+      "guide": {
+        "steps": [
+          "Grow and harvest 6 vegetables (carrots are quick: 2 days, 5 coins a seed).",
+          "Sell 5 vegetables at Bram's Crop Stand or the Market Shop.",
+          "Tip: sell between harvests so the 10 kg basket never blocks you. Claim the reward."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ],
+        "seeds": [
+          "carrot_seed"
+        ]
+      }
+    },
+    {
+      "id": "m15_garden_expansion",
+      "chapter": 2,
+      "title": "Garden Upkeep",
+      "description": "Clear 4 weed patches with your shovel and sell 4 crops.",
+      "objectives": [
+        {
+          "event": "clear_weeds",
+          "target": "weed",
+          "amount": 4,
+          "label": "Clear 4 weed patches"
+        },
+        {
+          "event": "sell",
+          "target": "any",
+          "amount": 4,
+          "label": "Sell 4 crops"
+        }
+      ],
+      "reward_coins": 80,
+      "reward_xp": 55,
+      "unlock_text": "Clean paths and steady income",
+      "guide": {
+        "steps": [
+          "Equip the Garden Shovel and clear 4 weed patches (they respawn over time; the 6 fixed patches are on the map).",
+          "Sell 4 crops at the Market.",
+          "Claim the reward."
+        ],
+        "tools": [
+          "garden_shovel"
+        ]
+      }
+    },
+    {
+      "id": "m16_the_greenhouse",
+      "chapter": 3,
+      "title": "A Beautiful Garden",
+      "description": "Plant 4 flowers and buy 2 Memory Lanterns (45 coins each) — from Tessa's Flower Shop or the Market — then hang them on 2 lantern spots in the garden.",
+      "objectives": [
+        {
+          "event": "plant",
+          "target": "flower",
+          "amount": 4,
+          "label": "Plant 4 flowers"
+        },
+        {
+          "event": "place_decoration",
+          "target": "memory_lantern",
+          "amount": 2,
+          "label": "Place 2 memory lanterns"
+        }
+      ],
+      "reward_coins": 85,
+      "reward_xp": 60,
+      "unlock_text": "Lantern-lit garden paths",
+      "guide": {
+        "steps": [
+          "Buy 2 Memory Lanterns (45 coins each = 90) from Tessa's Flower Shop or the Market.",
+          "Buy 4 flower seeds (Sunflower 12 or Rose 16) and plant them in prepared beds with the Hand Trowel.",
+          "Press E on a lantern spot in the garden to hang each Memory Lantern (2 spots).",
+          "Claim the reward."
+        ],
+        "tools": [
+          "hand_trowel",
+          "garden_rake"
+        ],
+        "items": [
+          "memory_lantern"
+        ]
+      }
+    },
+    {
+      "id": "m17_enriched_soil",
+      "chapter": 3,
+      "title": "Seed Investment",
+      "description": "Buy 6 seed packets at the Village Market and harvest 8 crops.",
+      "objectives": [
+        {
+          "event": "obtain_seed",
+          "target": "any",
+          "amount": 6,
+          "label": "Obtain 6 seed packets"
+        },
+        {
+          "event": "harvest",
+          "target": "any",
+          "amount": 8,
+          "label": "Harvest 8 crops"
+        }
+      ],
+      "reward_coins": 90,
+      "reward_xp": 65,
+      "unlock_crops": [
+        "blueberry",
+        "raspberry"
+      ],
+      "unlock_text": "Blueberry seeds and Raspberry seeds are now available at the Village Market!",
+      "guide": {
+        "steps": [
+          "Buy 6 seed packets of any kind at the Market (Carrot Seeds at 5 coins are the cheapest).",
+          "Plant and grow 8 crops; harvest them with the Harvest Basket.",
+          "Claim the reward: Blueberry and Raspberry seeds unlock."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ],
+        "seeds": [
+          "carrot_seed"
+        ]
+      }
+    },
+    {
+      "id": "m18_lost_memories",
+      "chapter": 3,
+      "title": "Merchant's Favor",
+      "description": "Earn 80 coins by selling harvested crops to the Crop Buyer.",
+      "objectives": [
+        {
+          "event": "sell_coins",
+          "target": "any",
+          "amount": 80,
+          "label": "Earn 80 coins from crop sales"
+        }
+      ],
+      "reward_coins": 95,
+      "reward_xp": 70,
+      "unlock_crops": [
+        "bellpepper",
+        "broccoli"
+      ],
+      "unlock_text": "Bell Pepper seeds and Broccoli seeds are now available at the Village Market!",
+      "guide": {
+        "steps": [
+          "Grow crops and sell them at Bram's Crop Stand until you have earned 80 coins from crop sales.",
+          "Higher-value crops (strawberry, sunflower, cabbage) reach 80 coins faster.",
+          "Claim the reward: Bell Pepper and Broccoli seeds unlock."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ]
+      }
+    },
+    {
+      "id": "m19_prepare_festival",
+      "chapter": 3,
+      "title": "Garden Expansion",
+      "description": "Save 180 coins, then restore and unlock the 4 lower garden beds from the Garden Expansion Board on the left wall inside the Village Market.",
+      "objectives": [
+        {
+          "event": "expand_garden",
+          "target": "garden",
+          "amount": 1,
+          "label": "Unlock the 4 expanded garden beds"
+        }
+      ],
+      "reward_coins": 100,
+      "reward_xp": 75,
+      "unlock_text": "Expanded Garden Area unlocked!",
+      "guide": {
+        "steps": [
+          "Save 180 coins — the Garden Restoration Board is on the left wall inside the Village Market.",
+          "Press E on the board and pay 180 coins to open the 4 lower garden beds.",
+          "Dig each new bed with the Garden Shovel before planting in it. Claim the reward."
+        ],
+        "tools": [
+          "garden_shovel"
+        ],
+        "coins": 180
+      }
+    },
+    {
+      "id": "m20_grand_festival",
+      "chapter": 3,
+      "title": "The Greenhouse",
+      "description": "Save 220 coins, enter the northern Greenhouse and restore its 4 fast-growing indoor planting tables at the potting bench.",
+      "objectives": [
+        {
+          "event": "visit_building",
+          "target": "greenhouse",
+          "amount": 1,
+          "label": "Enter the Greenhouse"
+        },
+        {
+          "event": "restore_greenhouse",
+          "target": "greenhouse",
+          "amount": 1,
+          "label": "Restore the Greenhouse"
+        }
+      ],
+      "reward_coins": 120,
+      "reward_xp": 85,
+      "unlock_tools": [
+        "wheelbarrow"
+      ],
+      "unlock_crops": [
+        "watermelon",
+        "grapes"
+      ],
+      "unlock_text": "Wheelbarrow, Watermelon seeds, and Grapes seeds are now available at the Village Market!",
+      "guide": {
+        "steps": [
+          "Save 220 coins, enter the Greenhouse (northeast) and use its potting bench to restore the 4 indoor beds.",
+          "Save another 140 coins if you want the Wheelbarrow (unlocked by this mission's reward).",
+          "Claim the reward: Wheelbarrow (140) and Watermelon (22) / Grapes (20) seeds unlock."
+        ],
+        "coins": 220,
+        "tools": [
+          "wheelbarrow"
+        ],
+        "seeds": [
+          "watermelon_seed",
+          "grapes_seed"
+        ]
+      }
+    },
+    {
+      "id": "m21_fruit_paradise",
+      "chapter": 4,
+      "title": "Enriched Soil",
+      "description": "Apply Compost Fertilizer twice, plant 6 crops, and harvest 6 crops.",
+      "objectives": [
+        {
+          "event": "fertilize",
+          "target": "any",
+          "amount": 2,
+          "label": "Fertilize 2 planted crops"
+        },
+        {
+          "event": "plant",
+          "target": "any",
+          "amount": 6,
+          "label": "Plant 6 crops"
+        },
+        {
+          "event": "harvest",
+          "target": "any",
+          "amount": 6,
+          "label": "Harvest 6 crops"
+        }
+      ],
+      "reward_coins": 120,
+      "reward_xp": 85,
+      "unlock_text": "Soil mastery growing",
+      "guide": {
+        "steps": [
+          "Buy 2 Compost Fertilizer bags (22 coins each = 44) at the Market or the Shed fertilizer crate.",
+          "Plant 6 crops, then equip the fertilizer bag (slot 6) and press E on 2 planted crops to apply it.",
+          "Grow, water and harvest 6 crops. Claim the reward."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake",
+          "fertilizer"
+        ],
+        "items": [
+          "fertilizer"
+        ],
+        "seeds": [
+          "carrot_seed"
+        ]
+      }
+    },
+    {
+      "id": "m22_vegetable_kingdom",
+      "chapter": 4,
+      "title": "Lost Memories",
+      "description": "Find 3 keepsakes or old family photographs: in the garden there are the Faded Photograph, Pressed Rose and Carved Wooden Bird, and the Farmhouse wall holds the Family Photograph.",
+      "objectives": [
+        {
+          "event": "collect_memory",
+          "target": "memory",
+          "amount": 3,
+          "label": "Find 3 memories or photographs"
+        }
+      ],
+      "reward_coins": 130,
+      "reward_xp": 90,
+      "unlock_tools": [
+        "garden_storage_box"
+      ],
+      "unlock_crops": [
+        "onion",
+        "garlic",
+        "radish"
+      ],
+      "unlock_text": "Portable Storage Box, Onion seeds, Garlic seeds, and Radish seeds are now available at the Village Market!",
+      "guide": {
+        "steps": [
+          "Find 3 keepsakes: the Faded Photograph (north, near the creek path), the Pressed Rose (Flower Court, southwest) and the Carved Wooden Bird (east, beside the Storage Shed).",
+          "The Family Photograph on the Farmhouse wall also counts as a memory — press E on it.",
+          "Claim the reward: Portable Storage Box (85) and Onion, Garlic, Radish seeds unlock."
+        ],
+        "tools": [
+          "garden_storage_box"
+        ]
+      }
+    },
+    {
+      "id": "m23_garden_diversity",
+      "chapter": 4,
+      "title": "Prepare for the Festival",
+      "description": "Harvest 10 crops and complete 2 villager requests for the celebration.",
+      "objectives": [
+        {
+          "event": "harvest",
+          "target": "any",
+          "amount": 10,
+          "label": "Harvest 10 crops"
+        },
+        {
+          "event": "villager_request",
+          "target": "any",
+          "amount": 2,
+          "label": "Complete 2 villager requests"
+        }
+      ],
+      "reward_coins": 150,
+      "reward_xp": 100,
+      "unlock_text": "Festival preparations ready!",
+      "guide": {
+        "steps": [
+          "Harvest 10 crops of any kind (use the Wheelbarrow to gather nearby ripe beds in one trip).",
+          "Complete 2 villager requests (Mara: 2 Strawberries, Tessa: 1 Rose, Eli: 2 Potatoes).",
+          "Claim the reward."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ]
+      }
+    },
+    {
+      "id": "m24_market_boom",
+      "chapter": 4,
+      "title": "The Grand Garden Festival",
+      "description": "Speak with Elder Rowan in the Gathering Plaza to celebrate the Grand Garden Festival.",
+      "objectives": [
+        {
+          "event": "festival",
+          "target": "rowan",
+          "amount": 1,
+          "label": "Celebrate with Elder Rowan"
+        }
+      ],
+      "reward_coins": 200,
+      "reward_xp": 150,
+      "unlock_festival": true,
+      "unlock_text": "Festival Arch and village celebration unlocked!",
+      "guide": {
+        "steps": [
+          "Walk to the Gathering Plaza (center-east) and talk to Elder Rowan (press E).",
+          "Claim the reward: the Grand Garden Festival begins and the Festival Arch appears."
+        ]
+      }
+    },
+    {
+      "id": "m25_farmers_request",
+      "chapter": 4,
+      "title": "Fruit Paradise",
+      "description": "Harvest 6 fruits and sell 5 fruits at the Village Market.",
+      "objectives": [
+        {
+          "event": "harvest",
+          "target": "fruit",
+          "amount": 6,
+          "label": "Harvest 6 fruits"
+        },
+        {
+          "event": "sell",
+          "target": "fruit",
+          "amount": 5,
+          "label": "Sell 5 fruits"
+        }
+      ],
+      "reward_coins": 140,
+      "reward_xp": 100,
+      "unlock_crops": [
+        "pineapple",
+        "orange"
+      ],
+      "unlock_text": "Pineapple seeds and Orange seeds are now available at the Village Market!",
+      "guide": {
+        "steps": [
+          "Grow and harvest 6 fruits (Grapes 20 or Watermelon 22 per seed are the cheapest fruit seeds you own).",
+          "Sell 5 fruits at Bram's Crop Stand.",
+          "Claim the reward: Pineapple and Orange seeds unlock."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ],
+        "seeds": [
+          "grapes_seed"
+        ]
+      }
+    },
+    {
+      "id": "m26_orchard_care",
+      "chapter": 5,
+      "title": "Vegetable Kingdom",
+      "description": "Clear 5 weeds and harvest 10 vegetables for the village pantry.",
+      "objectives": [
+        {
+          "event": "clear_weeds",
+          "target": "weed",
+          "amount": 5,
+          "label": "Clear 5 weed patches"
+        },
+        {
+          "event": "harvest",
+          "target": "vegetable",
+          "amount": 10,
+          "label": "Harvest 10 vegetables"
+        }
+      ],
+      "reward_coins": 150,
+      "reward_xp": 110,
+      "unlock_crops": [
+        "cauliflower",
+        "pumpkin"
+      ],
+      "unlock_text": "Cauliflower seeds and Pumpkin seeds are now available at the Village Market!",
+      "guide": {
+        "steps": [
+          "Equip the Garden Shovel and clear 5 weed patches.",
+          "Harvest 10 vegetables.",
+          "Claim the reward: Cauliflower and Pumpkin seeds unlock."
+        ],
+        "tools": [
+          "garden_shovel",
+          "harvest_basket"
+        ]
+      }
+    },
+    {
+      "id": "m27_flower_festival",
+      "chapter": 5,
+      "title": "Garden Diversity",
+      "description": "Plant 8 crops, water 8 crops, and sell 8 crops.",
+      "objectives": [
+        {
+          "event": "plant",
+          "target": "any",
+          "amount": 8,
+          "label": "Plant 8 crops"
+        },
+        {
+          "event": "water",
+          "target": "any",
+          "amount": 8,
+          "label": "Water 8 crops"
+        },
+        {
+          "event": "sell",
+          "target": "any",
+          "amount": 8,
+          "label": "Sell 8 crops"
+        }
+      ],
+      "reward_coins": 160,
+      "reward_xp": 115,
+      "unlock_crops": [
+        "apple",
+        "lemon"
+      ],
+      "unlock_text": "Apple seeds and Lemon seeds are now available at the Village Market!",
+      "guide": {
+        "steps": [
+          "Plant 8 crops, water 8 crops and sell 8 crops.",
+          "Claim the reward: Apple and Lemon seeds unlock."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ],
+        "seeds": [
+          "carrot_seed"
+        ]
+      }
+    },
+    {
+      "id": "m28_seed_mastery",
+      "chapter": 5,
+      "title": "Market Boom",
+      "description": "Earn 180 coins from selling crops to the Crop Buyer.",
+      "objectives": [
+        {
+          "event": "sell_coins",
+          "target": "any",
+          "amount": 180,
+          "label": "Earn 180 coins from crop sales"
+        }
+      ],
+      "reward_coins": 170,
+      "reward_xp": 120,
+      "unlock_crops": [
+        "peach",
+        "banana"
+      ],
+      "unlock_text": "Peach seeds and Banana seeds are now available at the Village Market!",
+      "guide": {
+        "steps": [
+          "Earn 180 coins from crop sales at Bram's Crop Stand.",
+          "Higher-value crops (fruits and flowers) reach the goal in fewer harvests.",
+          "Claim the reward: Peach and Banana seeds unlock."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ]
+      }
+    },
+    {
+      "id": "m29_clean_harvest",
+      "chapter": 5,
+      "title": "Trusted Farmer",
+      "description": "Complete 3 villager requests and harvest 12 crops.",
+      "objectives": [
+        {
+          "event": "villager_request",
+          "target": "any",
+          "amount": 3,
+          "label": "Complete 3 villager requests"
+        },
+        {
+          "event": "harvest",
+          "target": "any",
+          "amount": 12,
+          "label": "Harvest 12 crops"
+        }
+      ],
+      "reward_coins": 180,
+      "reward_xp": 130,
+      "unlock_crops": [
+        "mango"
+      ],
+      "unlock_text": "Mango seeds are now available at the Village Market!",
+      "guide": {
+        "steps": [
+          "Complete 3 villager requests in total (Mara, Tessa and Eli).",
+          "Harvest 12 crops of any kind.",
+          "Claim the reward: Mango seeds unlock."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ]
+      }
+    },
+    {
+      "id": "m30_great_harvest",
+      "chapter": 5,
+      "title": "Orchard Care",
+      "description": "Fertilize 4 crops and harvest 14 fruits.",
+      "objectives": [
+        {
+          "event": "fertilize",
+          "target": "any",
+          "amount": 4,
+          "label": "Fertilize 4 crops"
+        },
+        {
+          "event": "harvest",
+          "target": "fruit",
+          "amount": 14,
+          "label": "Harvest 14 fruits"
+        }
+      ],
+      "reward_coins": 190,
+      "reward_xp": 135,
+      "unlock_text": "Orchard tending mastered",
+      "guide": {
+        "steps": [
+          "Buy 4 Compost Fertilizer bags (22 coins each = 88) at the Market.",
+          "Plant fruits (Grapes, Strawberry, Blueberry, Watermelon...), apply fertilizer to 4 of them.",
+          "Grow and harvest 14 fruits. Claim the reward."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake",
+          "fertilizer"
+        ],
+        "items": [
+          "fertilizer"
+        ],
+        "seeds": [
+          "strawberry_seed"
+        ]
+      }
+    },
+    {
+      "id": "m31_fruit_exporter",
+      "chapter": 6,
+      "title": "The Flower Festival",
+      "description": "Harvest 10 flowers and sell 8 flowers.",
+      "objectives": [
+        {
+          "event": "harvest",
+          "target": "flower",
+          "amount": 10,
+          "label": "Harvest 10 flowers"
+        },
+        {
+          "event": "sell",
+          "target": "flower",
+          "amount": 8,
+          "label": "Sell 8 flowers"
+        }
+      ],
+      "reward_coins": 190,
+      "reward_xp": 140,
+      "unlock_text": "Flower festival celebrated",
+      "guide": {
+        "steps": [
+          "Grow and harvest 10 flowers (Sunflower and Rose are the fastest).",
+          "Sell 8 flowers at Bram's Crop Stand.",
+          "Claim the reward."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ],
+        "seeds": [
+          "sunflower_seed"
+        ]
+      }
+    },
+    {
+      "id": "m32_vegetable_exporter",
+      "chapter": 6,
+      "title": "Clean & Productive",
+      "description": "Clear 6 weed patches and sell 15 vegetables.",
+      "objectives": [
+        {
+          "event": "clear_weeds",
+          "target": "weed",
+          "amount": 6,
+          "label": "Clear 6 weed patches"
+        },
+        {
+          "event": "sell",
+          "target": "vegetable",
+          "amount": 15,
+          "label": "Sell 15 vegetables"
+        }
+      ],
+      "reward_coins": 210,
+      "reward_xp": 150,
+      "unlock_text": "Spotless garden rows",
+      "guide": {
+        "steps": [
+          "Equip the Garden Shovel and clear 6 weed patches.",
+          "Sell 15 vegetables at Bram's Crop Stand.",
+          "Claim the reward."
+        ],
+        "tools": [
+          "garden_shovel",
+          "harvest_basket"
+        ]
+      }
+    },
+    {
+      "id": "m33_farming_expert",
+      "chapter": 6,
+      "title": "The Great Harvest",
+      "description": "Harvest 20 crops and earn 250 coins from crop sales.",
+      "objectives": [
+        {
+          "event": "harvest",
+          "target": "any",
+          "amount": 20,
+          "label": "Harvest 20 crops"
+        },
+        {
+          "event": "sell_coins",
+          "target": "any",
+          "amount": 250,
+          "label": "Earn 250 coins from crop sales"
+        }
+      ],
+      "reward_coins": 230,
+      "reward_xp": 170,
+      "unlock_text": "Great harvest achieved",
+      "guide": {
+        "steps": [
+          "Harvest 20 crops of any kind.",
+          "Earn 250 coins from crop sales.",
+          "Claim the reward."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ]
+      }
+    },
+    {
+      "id": "m34_golden_ledger",
+      "chapter": 6,
+      "title": "Fruit Exporter",
+      "description": "Plant 12 crops, water 12 crops, and harvest 12 fruits.",
+      "objectives": [
+        {
+          "event": "plant",
+          "target": "any",
+          "amount": 12,
+          "label": "Plant 12 crops"
+        },
+        {
+          "event": "water",
+          "target": "any",
+          "amount": 12,
+          "label": "Water 12 crops"
+        },
+        {
+          "event": "harvest",
+          "target": "fruit",
+          "amount": 12,
+          "label": "Harvest 12 fruits"
+        }
+      ],
+      "reward_coins": 240,
+      "reward_xp": 180,
+      "unlock_text": "Sweet orchard bounty",
+      "guide": {
+        "steps": [
+          "Plant 12 crops, water 12 crops and harvest 12 fruits.",
+          "Claim the reward."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ]
+      }
+    },
+    {
+      "id": "m35_abundant_beds",
+      "chapter": 6,
+      "title": "Village Supplier",
+      "description": "Harvest 15 vegetables and sell 15 vegetables at the Market.",
+      "objectives": [
+        {
+          "event": "harvest",
+          "target": "vegetable",
+          "amount": 15,
+          "label": "Harvest 15 vegetables"
+        },
+        {
+          "event": "sell",
+          "target": "vegetable",
+          "amount": 15,
+          "label": "Sell 15 vegetables"
+        }
+      ],
+      "reward_coins": 250,
+      "reward_xp": 190,
+      "unlock_text": "Reliable village supplier",
+      "guide": {
+        "steps": [
+          "Harvest 15 vegetables.",
+          "Sell 15 vegetables at Bram's Crop Stand.",
+          "Claim the reward."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ]
+      }
+    },
+    {
+      "id": "m36_tri_harvest",
+      "chapter": 7,
+      "title": "Farming Expert",
+      "description": "Fertilize 6 crops, clear 6 weeds, and harvest 18 crops.",
+      "objectives": [
+        {
+          "event": "fertilize",
+          "target": "any",
+          "amount": 6,
+          "label": "Fertilize 6 crops"
+        },
+        {
+          "event": "clear_weeds",
+          "target": "weed",
+          "amount": 6,
+          "label": "Clear 6 weed patches"
+        },
+        {
+          "event": "harvest",
+          "target": "any",
+          "amount": 18,
+          "label": "Harvest 18 crops"
+        }
+      ],
+      "reward_coins": 270,
+      "reward_xp": 200,
+      "unlock_text": "Expert cultivation",
+      "guide": {
+        "steps": [
+          "Buy 6 Compost Fertilizer bags (22 coins each = 132) at the Market.",
+          "Fertilize 6 planted crops, clear 6 weed patches with the Garden Shovel and harvest 18 crops.",
+          "Claim the reward."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake",
+          "garden_shovel",
+          "fertilizer"
+        ],
+        "items": [
+          "fertilizer"
+        ]
+      }
+    },
+    {
+      "id": "m37_perfect_garden",
+      "chapter": 7,
+      "title": "The Golden Ledger",
+      "description": "Earn 350 coins from selling harvested crops.",
+      "objectives": [
+        {
+          "event": "sell_coins",
+          "target": "any",
+          "amount": 350,
+          "label": "Earn 350 coins from crop sales"
+        }
+      ],
+      "reward_coins": 280,
+      "reward_xp": 210,
+      "unlock_text": "Prosperous market trade",
+      "guide": {
+        "steps": [
+          "Earn 350 coins from crop sales at Bram's Crop Stand.",
+          "Claim the reward."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ]
+      }
+    },
+    {
+      "id": "m38_ultimate_harvest",
+      "chapter": 7,
+      "title": "Abundant Beds",
+      "description": "Plant 16 crops and harvest 20 crops across outdoor and greenhouse beds.",
+      "objectives": [
+        {
+          "event": "plant",
+          "target": "any",
+          "amount": 16,
+          "label": "Plant 16 crops"
+        },
+        {
+          "event": "harvest",
+          "target": "any",
+          "amount": 20,
+          "label": "Harvest 20 crops"
+        }
+      ],
+      "reward_coins": 300,
+      "reward_xp": 220,
+      "unlock_text": "Every season in bloom",
+      "guide": {
+        "steps": [
+          "Plant 16 crops across the outdoor and greenhouse beds, then harvest 20 crops.",
+          "Claim the reward."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ]
+      }
+    },
+    {
+      "id": "m39_legendary_gardener",
+      "chapter": 7,
+      "title": "Threefold Harvest",
+      "description": "Harvest 15 fruits, 15 vegetables, and 10 flowers.",
+      "objectives": [
+        {
+          "event": "harvest",
+          "target": "fruit",
+          "amount": 15,
+          "label": "Harvest 15 fruits"
+        },
+        {
+          "event": "harvest",
+          "target": "vegetable",
+          "amount": 15,
+          "label": "Harvest 15 vegetables"
+        },
+        {
+          "event": "harvest",
+          "target": "flower",
+          "amount": 10,
+          "label": "Harvest 10 flowers"
+        }
+      ],
+      "reward_coins": 320,
+      "reward_xp": 240,
+      "unlock_text": "Master of all crop types",
+      "guide": {
+        "steps": [
+          "Harvest 15 fruits, 15 vegetables and 10 flowers.",
+          "Claim the reward."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ]
+      }
+    },
+    {
+      "id": "m40_garden_of_memories",
+      "chapter": 7,
+      "title": "Garden of Memories",
+      "description": "Harvest 50 crops and earn 750 coins from crop sales to complete your journey.",
+      "objectives": [
+        {
+          "event": "harvest",
+          "target": "any",
+          "amount": 50,
+          "label": "Harvest 50 crops"
+        },
+        {
+          "event": "sell_coins",
+          "target": "any",
+          "amount": 750,
+          "label": "Earn 750 coins from crop sales"
+        }
+      ],
+      "reward_coins": 450,
+      "reward_xp": 400,
+      "unlock_text": "Garden of Memories complete! Free Gardening Mode unlocked!",
+      "complete_story": true,
+      "guide": {
+        "steps": [
+          "Harvest 50 crops of any kind.",
+          "Earn 750 coins from crop sales.",
+          "Claim the reward to finish the story and unlock Free Gardening Mode."
+        ],
+        "tools": [
+          "hand_trowel",
+          "watering_can",
+          "harvest_basket",
+          "garden_rake"
+        ]
+      }
+    }
+  ]
+}

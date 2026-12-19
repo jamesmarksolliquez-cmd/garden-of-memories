@@ -1,0 +1,40 @@
+{
+  "recipes": [
+    {
+      "id": "carrot_soup",
+      "name": "Warm Carrot Soup",
+      "ingredients": {"carrot": 2},
+      "sell_price": 26,
+      "xp": 15,
+      "icon": "res://assets/ui/icons/soup.svg",
+      "description": "Hearty golden soup made from fresh garden carrots."
+    },
+    {
+      "id": "garden_salad",
+      "name": "Countryside Salad",
+      "ingredients": {"tomato": 1, "carrot": 1},
+      "sell_price": 32,
+      "xp": 18,
+      "icon": "res://assets/ui/icons/salad.svg",
+      "description": "Crisp garden vegetables tossed in sunny herbs."
+    },
+    {
+      "id": "strawberry_jam",
+      "name": "Sweet Berry Jam",
+      "ingredients": {"strawberry": 2},
+      "sell_price": 46,
+      "xp": 24,
+      "icon": "res://assets/ui/icons/jam.svg",
+      "description": "Rich homemade jam prized at the Village Market."
+    },
+    {
+      "id": "rose_tea",
+      "name": "Fragrant Rose Tea",
+      "ingredients": {"rose": 1},
+      "sell_price": 34,
+      "xp": 20,
+      "icon": "res://assets/ui/icons/tea.svg",
+      "description": "Soothing floral tea brewed from fresh garden petals."
+    }
+  ]
+}

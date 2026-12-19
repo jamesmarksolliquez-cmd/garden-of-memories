@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="74" viewBox="0 0 110 74">
+<ellipse cx="55" cy="68" rx="46" ry="6" fill="#3b2a1f" opacity="0.2"/>
+<rect x="8" y="16" width="94" height="22" rx="8" fill="#cfa069" stroke="#7b5330" stroke-width="3"/>
+<g stroke="#9a6c40" stroke-width="1.6" opacity="0.7"><path d="M22 18 v18 M44 18 v18 M66 18 v18 M88 18 v18"/></g>
+<g fill="#7b5330">
+ <rect x="18" y="38" width="9" height="30" rx="3"/><rect x="83" y="38" width="9" height="30" rx="3"/>
+</g>
+<!-- small vase + cup for life -->
+<path d="M52 8 h12 l-2 10 h-8 Z" fill="#c9885f" stroke="#8f5a3a" stroke-width="2"/>
+<g fill="#e8797e"><circle cx="55" cy="4" r="3.4"/><circle cx="61" cy="3" r="3.4"/><circle cx="58" cy="0" r="3.4"/></g>
+<ellipse cx="76" cy="12" rx="7" ry="4" fill="#f6efdd" stroke="#b9ab90" stroke-width="2"/>
+</svg>
