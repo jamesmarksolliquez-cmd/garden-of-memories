@@ -982,7 +982,7 @@ func _player_zoom_update() -> void:
 		var cam := player.get_node_or_null("Camera2D")
 		if is_instance_valid(cam):
 			cam.zoom = Vector2(_camera_zoom, _camera_zoom)
-			cam.offset = Vector2(_viewport_size.x * 0.5 / _camera_zoom, _viewport_size.y * 0.5 / _camera_zoom)
+			cam.offset = Vector2.ZERO
 
 func _on_viewport_resized() -> void:
 	_viewport_size = get_viewport().size
