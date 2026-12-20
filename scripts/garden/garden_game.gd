@@ -152,6 +152,7 @@ var _first_touch_done: bool = false
 var _last_interact_time: float = 0.0
 var _interact_debounce: float = 0.5
 var _landscape_locked: bool = false
+var _modal_was_open: bool = false
 
 var nearest_object: Dictionary = {}
 var memory_titles := {
@@ -1450,6 +1451,13 @@ func _process(delta: float) -> void:
 		return
 	var modal_blocking: bool = is_instance_valid(hud) and hud.is_modal_open()
 	player.movement_locked = modal_blocking or is_transitioning or is_refilling_creek
+
+	# Sync touch control visibility with modal state so dialogue/menus stay clickable
+	if _touch_enabled and is_instance_valid(hud):
+		if modal_blocking != _modal_was_open:
+			_modal_was_open = modal_blocking
+			_toggle_touch_visibility(not modal_blocking)
+
 	if modal_blocking or is_transitioning:
 		return
 
