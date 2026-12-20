@@ -10,65 +10,37 @@ const CREAM := Color("#f8f2e2")
 var background: TextureRect
 var motion_clock := 0.0
 
-# --- Mobile touch controls ---
-var _touch_enabled: bool = false
-var touch_joystick: Control
-var joystick_knob: Control
-var joystick_center: Vector2 = Vector2.ZERO
-var joystick_active: bool = false
-var joystick_direction: Vector2 = Vector2.ZERO
-var touch_action_buttons: Array[Control] = []
-var primary_btn_node: Control
-var _viewport_size: Vector2 = Vector2(1280, 720)
-var fullscreen_btn: Button
-
 func _ready() -> void:
 	AudioManager.play_music("menu")
 	_build_menu()
-	_setup_mobile_touch()
+	_setup_mobile_fullscreen()
 
-func _setup_mobile_touch() -> void:
-	_viewport_size = get_viewport().size
-
-	# Always enable touch controls on web builds (iOS Safari, Android Chrome, etc.)
-	# UserAgent detection is unreliable; viewport size is a fallback only
-	var is_small_viewport := _viewport_size.x <= 960 or _viewport_size.y <= 600
-	_touch_enabled = OS.has_feature("web") or is_small_viewport
-
-	if not _touch_enabled:
+func _setup_mobile_fullscreen() -> void:
+	# Add a fullscreen trigger button that appears on web/mobile builds.
+	# Browser fullscreen requires a user gesture, so this button handles it.
+	if not OS.has_feature("web"):
 		return
 
-	_setup_touch_controls()
-	get_viewport().size_changed.connect(_on_menu_viewport_resized)
+	var btn := Button.new()
+	btn.text = "PLAY · FULLSCREEN"
+	btn.size = Vector2(320, 56)
+	btn.position = Vector2(640 - 160, 500)
+	btn.add_theme_font_size_override("font_size", 18)
+	btn.add_theme_color_override("font_color", CREAM)
 
-	# Add fullscreen + landscape trigger button (requires user gesture)
-	_add_fullscreen_trigger_button()
+	var style := StyleBoxFlat.new()
+	style.bg_color = LEAF
+	style.set_corner_radius_all(12)
+	style.set_border_width_all(2)
+	style.border_color = Color("#1a3324")
+	btn.add_theme_stylebox_override("normal", style)
 
-func _add_fullscreen_trigger_button() -> void:
-	fullscreen_btn = Button.new()
-	fullscreen_btn.text = "PLAY GAME · ENTER FULLSCREEN"
-	fullscreen_btn.size = Vector2(340, 56)
-	fullscreen_btn.position = Vector2(_viewport_size.x * 0.5 - 170, _viewport_size.y * 0.5 + 120)
-	fullscreen_btn.add_theme_font_size_override("font_size", 18)
-	fullscreen_btn.add_theme_color_override("font_color", CREAM)
+	var hover := style.duplicate() as StyleBoxFlat
+	hover.bg_color = LEAF.lightened(0.15)
+	btn.add_theme_stylebox_override("hover", hover)
 
-	var btn_style := StyleBoxFlat.new()
-	btn_style.bg_color = LEAF
-	btn_style.set_corner_radius_all(12)
-	btn_style.set_border_width_all(2)
-	btn_style.border_color = Color("#1a3324")
-	fullscreen_btn.add_theme_stylebox_override("normal", btn_style)
-
-	var hover_style := btn_style.duplicate() as StyleBoxFlat
-	hover_style.bg_color = LEAF.lightened(0.15)
-	fullscreen_btn.add_theme_stylebox_override("hover", hover_style)
-
-	fullscreen_btn.pressed.connect(_on_fullscreen_pressed)
-	add_child(fullscreen_btn)
-	fullscreen_btn.hide()  # Will show only on touch devices
-
-	if _touch_enabled:
-		fullscreen_btn.show()
+	btn.pressed.connect(_on_fullscreen_pressed)
+	add_child(btn)
 
 func _on_fullscreen_pressed() -> void:
 	# User gesture: request fullscreen + landscape lock (browser allows this)
@@ -102,164 +74,6 @@ func _request_landscape_lock() -> void:
 					screen.orientation.lock("landscape").catch(function() {});
 				}
 			''')
-
-func _setup_touch_controls() -> void:
-	var ui_layer := CanvasLayer.new()
-	ui_layer.layer = 60
-	add_child(ui_layer)
-
-	var touch_container := Control.new()
-	touch_container.name = "TouchControls"
-	touch_container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	touch_container.mouse_filter = Control.MOUSE_FILTER_PASS
-	ui_layer.add_child(touch_container)
-
-	# --- Left side: Virtual joystick ---
-	var joystick_size := 160.0
-	var joystick_bg := Control.new()
-	joystick_bg.name = "JoystickBG"
-	joystick_bg.size = Vector2(joystick_size, joystick_size)
-	joystick_bg.position = Vector2(80, _viewport_size.y - 80 - joystick_size)
-	joystick_bg.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-
-	var bg_style := StyleBoxFlat.new()
-	bg_style.bg_color = Color(0.15, 0.2, 0.18, 0.7)
-	bg_style.border_width = Vector2(2, 2)
-	bg_style.border_color = Color(0.4, 0.5, 0.45, 0.9)
-	bg_style.corner_radius_top_left = joystick_size * 0.5
-	bg_style.corner_radius_top_right = joystick_size * 0.5
-	bg_style.corner_radius_bottom_left = joystick_size * 0.5
-	bg_style.corner_radius_bottom_right = joystick_size * 0.5
-	joystick_bg.add_theme_stylebox_override("normal", bg_style)
-	touch_container.add_child(joystick_bg)
-
-	var joystick := Control.new()
-	joystick.name = "Joystick"
-	joystick.size = Vector2(joystick_size, joystick_size)
-	joystick.position = Vector2(80, _viewport_size.y - 80 - joystick_size)
-	joystick.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	joystick.mouse_filter = Control.MOUSE_FILTER_PASS
-	touch_joystick = joystick
-	touch_container.add_child(joystick)
-
-	var knob := Control.new()
-	knob.name = "JoystickKnob"
-	knob.size = Vector2(70, 70)
-	knob.position = Vector2(45, 45)
-
-	var knob_style := StyleBoxFlat.new()
-	knob_style.bg_color = Color(0.9, 0.9, 0.9, 0.8)
-	knob_style.border_width = Vector2(2, 2)
-	knob_style.border_color = Color(1, 1, 1, 1.0)
-	knob_style.corner_radius_top_left = 35
-	knob_style.corner_radius_top_right = 35
-	knob_style.corner_radius_bottom_left = 35
-	knob_style.corner_radius_bottom_right = 35
-	knob.add_theme_stylebox_override("normal", knob_style)
-	touch_joystick.add_child(knob)
-	joystick_knob = knob
-
-	joystick_center = Vector2(joystick_size * 0.5, joystick_size * 0.5)
-
-	# --- Right side: ACT button (New Game on main menu) ---
-	var btn_size := 80.0
-	var btn_margin := 30.0
-	var btn_y_start := _viewport_size.y - btn_margin - btn_size
-
-	var act_btn := _make_touch_button("ACT", Vector2(_viewport_size.x - btn_margin - btn_size, btn_y_start))
-	act_btn.modulate = Color(0.2, 0.6, 0.3, 0.8)
-	act_btn.mouse_filter = Control.MOUSE_FILTER_PASS
-	touch_container.add_child(act_btn)
-	touch_action_buttons.append(act_btn)
-	primary_btn_node = act_btn
-
-func _make_touch_button(label: String, pos: Vector2) -> Control:
-	var btn := Control.new()
-	btn.size = Vector2(70, 70)
-	btn.position = pos
-	btn.mouse_filter = Control.MOUSE_FILTER_STOP
-
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.2, 0.3, 0.25, 0.85)
-	style.border_width = Vector2(2, 2)
-	style.border_color = Color(0.5, 0.6, 0.5, 1.0)
-	style.corner_radius_top_left = 35
-	style.corner_radius_top_right = 35
-	style.corner_radius_bottom_left = 35
-	style.corner_radius_bottom_right = 35
-	btn.add_theme_stylebox_override("normal", style)
-
-	var pressed_style := StyleBoxFlat.new()
-	pressed_style.bg_color = Color(0.3, 0.45, 0.35, 1.0)
-	pressed_style.border_width = Vector2(2, 2)
-	pressed_style.border_color = Color(0.8, 0.9, 0.8, 1.0)
-	pressed_style.corner_radius_top_left = 35
-	pressed_style.corner_radius_top_right = 35
-	pressed_style.corner_radius_bottom_left = 35
-	pressed_style.corner_radius_bottom_right = 35
-	btn.add_theme_stylebox_override("pressed", pressed_style)
-
-	var label_node := Label.new()
-	label_node.text = label
-	label_node.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	label_node.add_theme_font_size_override("font_size", 24)
-	label_node.add_theme_color_override("font_color", Color(1, 1, 1, 1))
-	label_node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label_node.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	btn.add_child(label_node)
-
-	return btn
-
-func _on_menu_viewport_resized() -> void:
-	if not _touch_enabled:
-		return
-	_viewport_size = get_viewport().size
-	if is_instance_valid(touch_joystick):
-		touch_joystick.position = Vector2(80, _viewport_size.y - 80 - 160)
-		joystick_center = Vector2(160, _viewport_size.y - 80 - 80)
-	if is_instance_valid(primary_btn_node):
-		primary_btn_node.position = Vector2(_viewport_size.x - 110, _viewport_size.y - 110)
-
-func _gui_input(event: InputEvent) -> void:
-	if not _touch_enabled:
-		return
-	if event is InputEventScreenTouch:
-		var pos: Vector2 = event.position
-		var pressed: bool = event.pressed
-
-		# Check joystick
-		if is_instance_valid(touch_joystick):
-			var joy_global: Vector2 = touch_joystick.global_position
-			var joy_size: Vector2 = touch_joystick.size
-			var in_joystick: bool = pos.x >= joy_global.x and pos.x <= joy_global.x + joy_size.x and pos.y >= joy_global.y and pos.y <= joy_global.y + joy_size.y
-			if pressed and in_joystick:
-				joystick_active = true
-				joystick_center = Vector2(joy_global.x + joy_size.x * 0.5, joy_global.y + joy_size.y * 0.5)
-			elif not pressed and joystick_active:
-				joystick_active = false
-				joystick_direction = Vector2.ZERO
-
-		# Check action buttons
-		if pressed:
-			for btn in touch_action_buttons:
-				if is_instance_valid(btn):
-					var btn_global: Vector2 = btn.global_position
-					var btn_size: Vector2 = btn.size
-					if pos.x >= btn_global.x and pos.x <= btn_global.x + btn_size.x and pos.y >= btn_global.y and pos.y <= btn_global.y + btn_size.y:
-						if btn == primary_btn_node:
-							_start_new_game()
-						break
-	elif event is InputEventScreenDrag:
-		if joystick_active and is_instance_valid(touch_joystick) and is_instance_valid(joystick_knob):
-			var pos: Vector2 = event.position
-			var offset: Vector2 = pos - joystick_center
-			var distance: float = offset.length()
-			var max_distance: float = 50.0
-			if distance > max_distance:
-				offset = offset.normalized() * max_distance
-			joystick_knob.position = Vector2(45, 45) + offset
-			joystick_direction = offset / max_distance
 
 func _process(delta: float) -> void:
 	motion_clock += delta
