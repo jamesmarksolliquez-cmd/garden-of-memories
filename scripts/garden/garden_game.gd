@@ -947,8 +947,23 @@ func _ready() -> void:
 # --- Detect mobile / touch device ---
 	_viewport_size = get_viewport().size
 	is_mobile = _viewport_size.x <= 960 or _viewport_size.y <= 600
-	# Only enable touch controls on mobile-sized viewports (not desktop browsers)
-	_touch_enabled = is_mobile
+	is_touch_device = false
+
+	# Robust mobile detection: JavaScript userAgent check (works on iOS Safari,
+	# Android Chrome, and all mobile browsers where viewport size alone fails)
+	if OS.has_feature("web"):
+		var js := Engine.get_singleton("JavaScript")
+		if js != null:
+			var ua_result = js.eval("""
+				/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+			""")
+			if ua_result is bool:
+				is_touch_device = ua_result
+			elif ua_result is String:
+				is_touch_device = ua_result == "true"
+
+	# Enable touch controls on: native mobile, detected mobile browser, OR small viewport
+	_touch_enabled = is_touch_device or is_mobile
 
 	# --- Detect gamepad / controller ---
 	has_gamepad = Input.get_connected_joypads().size() > 0
