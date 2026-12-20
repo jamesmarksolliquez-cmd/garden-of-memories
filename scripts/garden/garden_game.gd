@@ -148,6 +148,10 @@ var secondary_btn_node: Control
 var menu_btn_node: Control
 var mobile_settings_panel: Control
 var mobile_settings_visible: bool = false
+var _first_touch_done: bool = false
+var _last_interact_time: float = 0.0
+var _interact_debounce: float = 0.5
+var _landscape_locked: bool = false
 
 var nearest_object: Dictionary = {}
 var memory_titles := {
@@ -943,8 +947,8 @@ func _ready() -> void:
 # --- Detect mobile / touch device ---
 	_viewport_size = get_viewport().size
 	is_mobile = _viewport_size.x <= 960 or _viewport_size.y <= 600
-	is_touch_device = OS.has_feature("mobile") or OS.has_feature("web") or OS.has_feature("android") or OS.has_feature("ios")
-	_touch_enabled = is_mobile or is_touch_device
+	# Only enable touch controls on mobile-sized viewports (not desktop browsers)
+	_touch_enabled = is_mobile
 
 	# --- Detect gamepad / controller ---
 	has_gamepad = Input.get_connected_joypads().size() > 0
@@ -1034,6 +1038,24 @@ func _request_landscape_orientation() -> void:
 					screen.orientation.lock("landscape").catch(function() {});
 				}
 			''')
+
+func _request_fullscreen() -> void:
+	# Request fullscreen via JavaScript Fullscreen API (Web only)
+	# Must be called from a user gesture event
+	if OS.has_feature("web"):
+		var js := Engine.get_singleton("JavaScript")
+		if js != null:
+			js.eval('''
+				if (typeof document !== "undefined" && document.documentElement) {
+					var el = document.documentElement;
+					if (el.requestFullscreen) {
+						el.requestFullscreen().catch(function() {});
+					} else if (el.webkitRequestFullscreen) {
+						el.webkitRequestFullscreen().catch(function() {});
+					}
+				}
+			''')
+	get_tree().root.fullscreen = true
 
 func _setup_orientation_overlay() -> void:
 	orientation_overlay = Control.new()
@@ -1356,7 +1378,7 @@ func _process(delta: float) -> void:
 			# Hide touch controls when gamepad is connected
 			_touch_enabled = false
 			_toggle_touch_visibility(false)
-		elif not has_gamepad and is_mobile and is_touch_device:
+		elif not has_gamepad and is_mobile:
 			# Restore touch controls when gamepad disconnects
 			_touch_enabled = true
 			_toggle_touch_visibility(true)
@@ -1480,6 +1502,11 @@ func _handle_touch_event(event: InputEventScreenTouch) -> void:
 	var pos := event.position
 	var pressed := event.pressed
 
+	# Auto-request fullscreen on first user gesture (browser requirement)
+	if pressed and not _first_touch_done:
+		_first_touch_done = true
+		_request_fullscreen()
+
 	# Check joystick area
 	if is_instance_valid(touch_joystick):
 		var joy_global := touch_joystick.global_position
@@ -1497,11 +1524,16 @@ func _handle_touch_event(event: InputEventScreenTouch) -> void:
 
 	# Check action buttons
 	if pressed:
+		# Debounce interact button to prevent accidental repeated activation
+		var now := Time.get_ticks_msec() / 1000.0
+		if now - _last_interact_time < _interact_debounce:
+			return
 		for btn in touch_action_buttons:
 			if is_instance_valid(btn):
 				var btn_global := btn.global_position
 				var btn_size := btn.size
 				if pos.x >= btn_global.x and pos.x <= btn_global.x + btn_size.x and pos.y >= btn_global.y and pos.y <= btn_global.y + btn_size.y:
+					_last_interact_time = now
 					_handle_touch_button(btn)
 					break
 
@@ -1517,6 +1549,14 @@ func _handle_mouse_button(event: InputEventMouseButton) -> void:
 	var pressed := event.pressed
 
 	if pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		# Auto-request fullscreen on first user gesture (browser requirement)
+		if not _first_touch_done:
+			_first_touch_done = true
+			_request_fullscreen()
+		# Debounce interact button
+		var now := Time.get_ticks_msec() / 1000.0
+		if now - _last_interact_time < _interact_debounce:
+			return
 		# Check joystick area
 		if is_instance_valid(touch_joystick):
 			var joy_global := touch_joystick.global_position
@@ -1532,6 +1572,7 @@ func _handle_mouse_button(event: InputEventMouseButton) -> void:
 				var btn_global := btn.global_position
 				var btn_size := btn.size
 				if pos.x >= btn_global.x and pos.x <= btn_global.x + btn_size.x and pos.y >= btn_global.y and pos.y <= btn_global.y + btn_size.y:
+					_last_interact_time = now
 					_handle_touch_button(btn)
 					break
 	elif not pressed and event.button_index == MOUSE_BUTTON_LEFT:
