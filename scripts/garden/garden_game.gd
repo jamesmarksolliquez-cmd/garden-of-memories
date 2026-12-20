@@ -1160,7 +1160,6 @@ func _update_touch_controls(delta: float) -> void:
 
 	if joystick_active and joystick_direction.length() > 0:
 		move_dir = joystick_direction
-		var cam := player.get_node_or_null("Camera2D")
 		if is_instance_valid(cam):
 			# Apply camera zoom to movement
 			pass
