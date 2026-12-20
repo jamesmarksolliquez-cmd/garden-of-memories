@@ -143,6 +143,11 @@ var gamepad_deadzone: float = 0.35
 var joystick_bg_node: Control
 var interact_btn_node: Control
 var action_btn_node: Control
+var primary_btn_node: Control
+var secondary_btn_node: Control
+var menu_btn_node: Control
+var mobile_settings_panel: Control
+var mobile_settings_visible: bool = false
 
 var nearest_object: Dictionary = {}
 var memory_titles := {
@@ -935,11 +940,11 @@ func _ready() -> void:
 	GameState.chapter_changed.connect(_on_chapter_changed)
 	GameState.location_change_requested.connect(_on_location_change_requested)
 
-	# --- Detect mobile / touch device ---
+# --- Detect mobile / touch device ---
 	_viewport_size = get_viewport().size
 	is_mobile = _viewport_size.x <= 960 or _viewport_size.y <= 600
 	is_touch_device = OS.has_feature("mobile") or OS.has_feature("web") or OS.has_feature("android") or OS.has_feature("ios")
-	_touch_enabled = is_mobile and is_touch_device
+	_touch_enabled = is_mobile or is_touch_device
 
 	# --- Detect gamepad / controller ---
 	has_gamepad = Input.get_connected_joypads().size() > 0
@@ -1090,53 +1095,67 @@ func _setup_touch_controls() -> void:
 	touch_container.mouse_filter = Control.MOUSE_FILTER_PASS
 	ui_layer.add_child(touch_container)
 
-	# --- Left side: Virtual joystick ---
+	# --- Left side: Virtual joystick (bigger for mobile) ---
+	var joystick_size := 160.0
 	var joystick_bg := Control.new()
 	joystick_bg.name = "JoystickBG"
-	joystick_bg.size = Vector2(140, 140)
-	joystick_bg.position = Vector2(70, _viewport_size.y - 70 - 140)
+	joystick_bg.size = Vector2(joystick_size, joystick_size)
+	joystick_bg.position = Vector2(80, _viewport_size.y - 80 - joystick_size)
 	joystick_bg.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	# Semi-transparent dark background
-	joystick_bg.modulate = Color(0, 0, 0, 0.4)
+	joystick_bg.modulate = Color(0, 0, 0, 0.5)
 	touch_container.add_child(joystick_bg)
 	joystick_bg_node = joystick_bg
 
 	var joystick := Control.new()
 	joystick.name = "Joystick"
-	joystick.size = Vector2(140, 140)
-	joystick.position = Vector2(70, _viewport_size.y - 70 - 140)
+	joystick.size = Vector2(joystick_size, joystick_size)
+	joystick.position = Vector2(80, _viewport_size.y - 80 - joystick_size)
 	joystick.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	touch_joystick = joystick
 	touch_container.add_child(joystick)
 
 	var knob := Control.new()
 	knob.name = "JoystickKnob"
-	knob.size = Vector2(60, 60)
-	knob.position = Vector2(40, 40)
-	knob.modulate = Color(1, 1, 1, 0.6)
+	knob.size = Vector2(70, 70)
+	knob.position = Vector2(45, 45)
+	knob.modulate = Color(1, 1, 1, 0.7)
 	touch_joystick.add_child(knob)
 	joystick_knob = knob
 
-	joystick_center = Vector2(70, 70)
+	joystick_center = Vector2(joystick_size * 0.5, joystick_size * 0.5)
 
 	# --- Right side: Action buttons ---
-	var btn_size := 70.0
-	var btn_margin := 25.0
+	var btn_size := 80.0
+	var btn_margin := 30.0
+	var btn_y_start := _viewport_size.y - btn_margin - btn_size
 
-	# Interact button
-	var interact_btn := _make_touch_button("E", Vector2(_viewport_size.x - btn_margin - btn_size, _viewport_size.y - btn_margin - btn_size - 100))
-	touch_container.add_child(interact_btn)
-	touch_action_buttons.append(interact_btn)
-	interact_btn_node = interact_btn
+	# Primary action button (Claim rewards / Planting / Buy / Interact)
+	var primary_btn := _make_touch_button("ACT", Vector2(_viewport_size.x - btn_margin - btn_size, btn_y_start))
+	primary_btn.modulate = Color(0.2, 0.6, 0.3, 0.8)
+	touch_container.add_child(primary_btn)
+	touch_action_buttons.append(primary_btn)
+	primary_btn_node = primary_btn
 
-	# Tool/Action button (secondary)
-	var action_btn := _make_touch_button("A", Vector2(_viewport_size.x - btn_margin - btn_size, _viewport_size.y - btn_margin - btn_size))
-	touch_container.add_child(action_btn)
-	touch_action_buttons.append(action_btn)
-	action_btn_node = action_btn
+	# Secondary action button (Interact / Talk / Use)
+	var secondary_btn := _make_touch_button("E", Vector2(_viewport_size.x - btn_margin - btn_size, btn_y_start - btn_size - 20))
+	secondary_btn.modulate = Color(0.6, 0.5, 0.2, 0.8)
+	touch_container.add_child(secondary_btn)
+	touch_action_buttons.append(secondary_btn)
+	interact_btn_node = secondary_btn
+
+	# Menu button
+	var menu_btn := _make_touch_button("MENU", Vector2(_viewport_size.x - btn_margin - btn_size, btn_y_start - (btn_size + 20) * 2))
+	menu_btn.modulate = Color(0.4, 0.4, 0.6, 0.8)
+	touch_container.add_child(menu_btn)
+	touch_action_buttons.append(menu_btn)
+	menu_btn_node = menu_btn
 
 	# Connect touch input
 	_setup_touch_input(touch_container)
+
+	# --- Mobile settings button ---
+	if _touch_enabled:
+		_setup_mobile_settings()
 
 func _make_touch_button(label: String, pos: Vector2) -> Control:
 	var btn := Control.new()
@@ -1156,6 +1175,106 @@ func _make_touch_button(label: String, pos: Vector2) -> Control:
 	btn.add_child(label_node)
 
 	return btn
+
+func _setup_mobile_settings() -> void:
+	# Create mobile settings panel for landscape setup and control options
+	mobile_settings_panel = Control.new()
+	mobile_settings_panel.name = "MobileSettingsPanel"
+	mobile_settings_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	mobile_settings_panel.size = Vector2(500, 400)
+	mobile_settings_panel.position = Vector2(_viewport_size.x * 0.5 - 250, _viewport_size.y * 0.5 - 200)
+	mobile_settings_panel.modulate = Color(0.1, 0.15, 0.12, 0.95)
+	mobile_settings_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	mobile_settings_panel.visible = false
+	add_child(mobile_settings_panel)
+
+	var title := Label.new()
+	title.text = "Mobile Settings"
+	title.position = Vector2(150, 30)
+	title.add_theme_font_size_override("font_size", 28)
+	title.add_theme_color_override("font_color", Color(1, 1, 1, 1))
+	mobile_settings_panel.add_child(title)
+
+	# Landscape mode toggle
+	var landscape_label := Label.new()
+	landscape_label.text = "Landscape Mode"
+	landscape_label.position = Vector2(50, 90)
+	landscape_label.add_theme_font_size_override("font_size", 18)
+	landscape_label.add_theme_color_override("font_color", Color(0.9, 0.9, 0.9, 1))
+	mobile_settings_panel.add_child(landscape_label)
+
+	var landscape_btn := Button.new()
+	landscape_btn.text = "Lock Landscape"
+	landscape_btn.size = Vector2(200, 40)
+	landscape_btn.position = Vector2(250, 80)
+	landscape_btn.pressed.connect(func():
+		if OS.has_feature("web"):
+			var js := Engine.get_singleton("JavaScript")
+			if js != null:
+				js.eval('''
+					if (typeof screen !== "undefined" && screen.orientation) {
+						screen.orientation.lock("landscape").catch(function() {});
+					}
+				''')
+		get_tree().root.fullscreen = true
+		_hide_mobile_settings()
+	)
+	mobile_settings_panel.add_child(landscape_btn)
+
+	# Fullscreen toggle
+	var fs_label := Label.new()
+	fs_label.text = "Fullscreen"
+	fs_label.position = Vector2(50, 140)
+	fs_label.add_theme_font_size_override("font_size", 18)
+	fs_label.add_theme_color_override("font_color", Color(0.9, 0.9, 0.9, 1))
+	mobile_settings_panel.add_child(fs_label)
+
+	var fs_btn := Button.new()
+	fs_btn.text = "Fullscreen On" if get_tree().root.fullscreen else "Fullscreen Off"
+	fs_btn.size = Vector2(200, 40)
+	fs_btn.position = Vector2(250, 130)
+	fs_btn.pressed.connect(func():
+		get_tree().root.fullscreen = not get_tree().root.fullscreen
+		fs_btn.text = "Fullscreen On" if get_tree().root.fullscreen else "Fullscreen Off"
+	)
+	mobile_settings_panel.add_child(fs_btn)
+
+	# Control sensitivity
+	var sens_label := Label.new()
+	sens_label.text = "Joystick Sensitivity"
+	sens_label.position = Vector2(50, 190)
+	sens_label.add_theme_font_size_override("font_size", 18)
+	sens_label.add_theme_color_override("font_color", Color(0.9, 0.9, 0.9, 1))
+	mobile_settings_panel.add_child(sens_label)
+
+	var sens_slider := HSlider.new()
+	sens_slider.size = Vector2(200, 30)
+	sens_slider.position = Vector2(250, 185)
+	sens_slider.min_value = 0.1
+	sens_slider.max_value = 0.9
+	sens_slider.value = gamepad_deadzone
+	sens_slider.value_changed.connect(func(val):
+		gamepad_deadzone = val
+	)
+	mobile_settings_panel.add_child(sens_slider)
+
+	# Close button
+	var close_btn := Button.new()
+	close_btn.text = "Close"
+	close_btn.size = Vector2(120, 40)
+	close_btn.position = Vector2(190, 340)
+	close_btn.pressed.connect(_hide_mobile_settings)
+	mobile_settings_panel.add_child(close_btn)
+
+func _show_mobile_settings() -> void:
+	if is_instance_valid(mobile_settings_panel):
+		mobile_settings_visible = true
+		mobile_settings_panel.visible = true
+
+func _hide_mobile_settings() -> void:
+	if is_instance_valid(mobile_settings_panel):
+		mobile_settings_visible = false
+		mobile_settings_panel.visible = false
 
 func _setup_touch_input(container: Control) -> void:
 	# Store container reference for touch handling
@@ -1405,14 +1524,16 @@ func _reposition_touch_controls() -> void:
 	if not _touch_enabled:
 		return
 	if is_instance_valid(joystick_bg_node):
-		joystick_bg_node.position = Vector2(70, _viewport_size.y - 70 - 140)
+		joystick_bg_node.position = Vector2(80, _viewport_size.y - 80 - 160)
 	if is_instance_valid(touch_joystick):
-		touch_joystick.position = Vector2(70, _viewport_size.y - 70 - 140)
-		joystick_center = Vector2(140, _viewport_size.y - 70 - 70)
-	if is_instance_valid(interact_btn_node):
-		interact_btn_node.position = Vector2(_viewport_size.x - 95, _viewport_size.y - 95 - 100)
-	if is_instance_valid(action_btn_node):
-		action_btn_node.position = Vector2(_viewport_size.x - 95, _viewport_size.y - 95)
+		touch_joystick.position = Vector2(80, _viewport_size.y - 80 - 160)
+		joystick_center = Vector2(160, _viewport_size.y - 80 - 80)
+	if is_instance_valid(primary_btn_node):
+		primary_btn_node.position = Vector2(_viewport_size.x - 110, _viewport_size.y - 110)
+	if is_instance_valid(secondary_btn_node):
+		secondary_btn_node.position = Vector2(_viewport_size.x - 110, _viewport_size.y - 210)
+	if is_instance_valid(menu_btn_node):
+		menu_btn_node.position = Vector2(_viewport_size.x - 110, _viewport_size.y - 310)
 
 func _handle_touch_button(btn: Control) -> void:
 	if not is_instance_valid(btn):
@@ -1424,8 +1545,13 @@ func _handle_touch_button(btn: Control) -> void:
 			var txt: String = label.text
 			if txt == "E":
 				_interact()
-			elif txt == "A":
+			elif txt == "ACT":
 				_trigger_primary_action()
+			elif txt == "MENU":
+				if is_instance_valid(hud) and hud.is_modal_open():
+					hud._close_modal()
+				elif is_instance_valid(hud):
+					hud.open_pause_menu()
 
 func _trigger_primary_action() -> void:
 	# Use equipped tool or interact
