@@ -105,6 +105,7 @@ const LANDMARKS := [
 ]
 
 var outdoor_world: Node2D
+var background_layer: Node2D
 var active_interior: InteriorRoom
 var creek_ripples: Sprite2D
 var festival_arch_sprite: Sprite2D
@@ -903,6 +904,14 @@ func _ready() -> void:
 	outdoor_world.y_sort_enabled = true
 	add_child(outdoor_world)
 	player.reparent(outdoor_world)
+	# Non-Y-sorted background layer at Y=0 so the ground/paths always render
+	# BEHIND every Y-sorted gameplay prop (buildings, trees, player, etc.)
+	# regardless of their world Y position.
+	background_layer = Node2D.new()
+	background_layer.name = "BackgroundLayer"
+	background_layer.y_sort_enabled = false
+	background_layer.z_index = -100
+	outdoor_world.add_child(background_layer)
 	# Interaction labels live on their own non-Y-sorted layer so characters
 	# (and bed labels) can never cover an interaction name regardless of Y.
 	world_labels = Node2D.new()
@@ -1373,13 +1382,13 @@ func _build_world() -> void:
 	bg.texture = GARDEN_TEXTURE
 	bg.position = Vector2(960, 640)
 	bg.z_index = -30
-	outdoor_world.add_child(bg)
+	background_layer.add_child(bg)
 
 	var paths := Sprite2D.new()
 	paths.texture = PATH_TEXTURE
 	paths.position = Vector2(960, 640)
 	paths.z_index = -20
-	outdoor_world.add_child(paths)
+	background_layer.add_child(paths)
 
 	# Animated water surface + ambient vegetation sway (visual only).
 	world_fx = preload("res://scripts/world/world_fx.gd").new()
