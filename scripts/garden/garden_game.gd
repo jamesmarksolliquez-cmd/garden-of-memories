@@ -949,20 +949,16 @@ func _ready() -> void:
 	is_mobile = _viewport_size.x <= 960 or _viewport_size.y <= 600
 	is_touch_device = false
 
-	# Robust mobile detection: JavaScript userAgent check (works on iOS Safari,
-	# Android Chrome, and all mobile browsers where viewport size alone fails)
+	# Always enable touch on web builds (iOS Safari, Android Chrome, etc.)
+	# UserAgent detection is unreliable; viewport size is a fallback only
 	if OS.has_feature("web"):
-		var js := Engine.get_singleton("JavaScript")
-		if js != null:
-			var ua_result = js.eval("""
-				/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
-			""")
-			if ua_result is bool:
-				is_touch_device = ua_result
-			elif ua_result is String:
-				is_touch_device = ua_result == "true"
+		is_touch_device = true
 
-	# Enable touch controls on: native mobile, detected mobile browser, OR small viewport
+	# Fallback: small viewport
+	if not is_touch_device and is_mobile:
+		is_touch_device = true
+
+	# Enable touch controls on: web build OR small viewport
 	_touch_enabled = is_touch_device or is_mobile
 
 	# --- Detect gamepad / controller ---
@@ -1555,8 +1551,8 @@ func _interact_at_world_click(click_pos: Vector2) -> void:
 func _handle_touch_event(event: InputEventScreenTouch) -> void:
 	if not _touch_enabled:
 		return
-	var pos := event.position
-	var pressed := event.pressed
+	var pos: Vector2 = event.position
+	var pressed: bool = event.pressed
 
 	# Auto-request fullscreen on first user gesture (browser requirement)
 	if pressed and not _first_touch_done:
@@ -1565,9 +1561,9 @@ func _handle_touch_event(event: InputEventScreenTouch) -> void:
 
 	# Check joystick area
 	if is_instance_valid(touch_joystick):
-		var joy_global := touch_joystick.global_position
-		var joy_size := touch_joystick.size
-		var in_joystick := pos.x >= joy_global.x and pos.x <= joy_global.x + joy_size.x and pos.y >= joy_global.y and pos.y <= joy_global.y + joy_size.y
+		var joy_global: Vector2 = touch_joystick.global_position
+		var joy_size: Vector2 = touch_joystick.size
+		var in_joystick: bool = pos.x >= joy_global.x and pos.x <= joy_global.x + joy_size.x and pos.y >= joy_global.y and pos.y <= joy_global.y + joy_size.y
 
 		if pressed and in_joystick:
 			joystick_active = true
@@ -1581,13 +1577,13 @@ func _handle_touch_event(event: InputEventScreenTouch) -> void:
 	# Check action buttons
 	if pressed:
 		# Debounce interact button to prevent accidental repeated activation
-		var now := Time.get_ticks_msec() / 1000.0
+		var now: float = Time.get_ticks_msec() / 1000.0
 		if now - _last_interact_time < _interact_debounce:
 			return
 		for btn in touch_action_buttons:
 			if is_instance_valid(btn):
-				var btn_global := btn.global_position
-				var btn_size := btn.size
+				var btn_global: Vector2 = btn.global_position
+				var btn_size: Vector2 = btn.size
 				if pos.x >= btn_global.x and pos.x <= btn_global.x + btn_size.x and pos.y >= btn_global.y and pos.y <= btn_global.y + btn_size.y:
 					_last_interact_time = now
 					_handle_touch_button(btn)
@@ -1601,8 +1597,8 @@ func _handle_touch_drag(event: InputEventScreenDrag) -> void:
 func _handle_mouse_button(event: InputEventMouseButton) -> void:
 	if not _touch_enabled:
 		return
-	var pos := event.position
-	var pressed := event.pressed
+	var pos: Vector2 = event.position
+	var pressed: bool = event.pressed
 
 	if pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		# Auto-request fullscreen on first user gesture (browser requirement)
@@ -1610,14 +1606,14 @@ func _handle_mouse_button(event: InputEventMouseButton) -> void:
 			_first_touch_done = true
 			_request_fullscreen()
 		# Debounce interact button
-		var now := Time.get_ticks_msec() / 1000.0
+		var now: float = Time.get_ticks_msec() / 1000.0
 		if now - _last_interact_time < _interact_debounce:
 			return
 		# Check joystick area
 		if is_instance_valid(touch_joystick):
-			var joy_global := touch_joystick.global_position
-			var joy_size := touch_joystick.size
-			var in_joystick := pos.x >= joy_global.x and pos.x <= joy_global.x + joy_size.x and pos.y >= joy_global.y and pos.y <= joy_global.y + joy_size.y
+			var joy_global: Vector2 = touch_joystick.global_position
+			var joy_size: Vector2 = touch_joystick.size
+			var in_joystick: bool = pos.x >= joy_global.x and pos.x <= joy_global.x + joy_size.x and pos.y >= joy_global.y and pos.y <= joy_global.y + joy_size.y
 			if in_joystick:
 				joystick_active = true
 				joystick_center = Vector2(joy_global.x + joy_size.x * 0.5, joy_global.y + joy_size.y * 0.5)
@@ -1625,8 +1621,8 @@ func _handle_mouse_button(event: InputEventMouseButton) -> void:
 		# Check action buttons
 		for btn in touch_action_buttons:
 			if is_instance_valid(btn):
-				var btn_global := btn.global_position
-				var btn_size := btn.size
+				var btn_global: Vector2 = btn.global_position
+				var btn_size: Vector2 = btn.size
 				if pos.x >= btn_global.x and pos.x <= btn_global.x + btn_size.x and pos.y >= btn_global.y and pos.y <= btn_global.y + btn_size.y:
 					_last_interact_time = now
 					_handle_touch_button(btn)

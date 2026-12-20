@@ -20,6 +20,7 @@ var joystick_direction: Vector2 = Vector2.ZERO
 var touch_action_buttons: Array[Control] = []
 var primary_btn_node: Control
 var _viewport_size: Vector2 = Vector2(1280, 720)
+var fullscreen_btn: Button
 
 func _ready() -> void:
 	AudioManager.play_music("menu")
@@ -28,30 +29,79 @@ func _ready() -> void:
 
 func _setup_mobile_touch() -> void:
 	_viewport_size = get_viewport().size
-	var _is_mobile = _viewport_size.x <= 960 or _viewport_size.y <= 600
-	_touch_enabled = false
 
-	# JavaScript userAgent check for mobile browsers
-	if OS.has_feature("web"):
-		var js := Engine.get_singleton("JavaScript")
-		if js != null:
-			var ua_result = js.eval("""
-				/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
-			""")
-			if ua_result is bool:
-				_touch_enabled = ua_result
-			elif ua_result is String:
-				_touch_enabled = ua_result == "true"
-
-	# Fallback: small viewport
-	if not _touch_enabled and _is_mobile:
-		_touch_enabled = true
+	# Always enable touch controls on web builds (iOS Safari, Android Chrome, etc.)
+	# UserAgent detection is unreliable; viewport size is a fallback only
+	var is_small_viewport := _viewport_size.x <= 960 or _viewport_size.y <= 600
+	_touch_enabled = OS.has_feature("web") or is_small_viewport
 
 	if not _touch_enabled:
 		return
 
 	_setup_touch_controls()
 	get_viewport().size_changed.connect(_on_menu_viewport_resized)
+
+	# Add fullscreen + landscape trigger button (requires user gesture)
+	_add_fullscreen_trigger_button()
+
+func _add_fullscreen_trigger_button() -> void:
+	fullscreen_btn = Button.new()
+	fullscreen_btn.text = "PLAY GAME · ENTER FULLSCREEN"
+	fullscreen_btn.size = Vector2(340, 56)
+	fullscreen_btn.position = Vector2(_viewport_size.x * 0.5 - 170, _viewport_size.y * 0.5 + 120)
+	fullscreen_btn.add_theme_font_size_override("font_size", 18)
+	fullscreen_btn.add_theme_color_override("font_color", CREAM)
+
+	var btn_style := StyleBoxFlat.new()
+	btn_style.bg_color = LEAF
+	btn_style.set_corner_radius_all(12)
+	btn_style.set_border_width_all(2)
+	btn_style.border_color = Color("#1a3324")
+	fullscreen_btn.add_theme_stylebox_override("normal", btn_style)
+
+	var hover_style := btn_style.duplicate() as StyleBoxFlat
+	hover_style.bg_color = LEAF.lightened(0.15)
+	fullscreen_btn.add_theme_stylebox_override("hover", hover_style)
+
+	fullscreen_btn.pressed.connect(_on_fullscreen_pressed)
+	add_child(fullscreen_btn)
+	fullscreen_btn.hide()  # Will show only on touch devices
+
+	if _touch_enabled:
+		fullscreen_btn.show()
+
+func _on_fullscreen_pressed() -> void:
+	# User gesture: request fullscreen + landscape lock (browser allows this)
+	_request_fullscreen()
+	_request_landscape_lock()
+	# Small delay then start game
+	get_tree().create_timer(0.5).timeout.connect(func() -> void:
+		_start_new_game()
+	)
+
+func _request_fullscreen() -> void:
+	if OS.has_feature("web"):
+		var js := Engine.get_singleton("JavaScript")
+		if js != null:
+			js.eval('''
+				var el = document.documentElement;
+				if (el.requestFullscreen) {
+					el.requestFullscreen().catch(function() {});
+				} else if (el.webkitRequestFullscreen) {
+					el.webkitRequestFullscreen().catch(function() {});
+				}
+			''')
+	get_tree().root.fullscreen = true
+
+func _request_landscape_lock() -> void:
+	if OS.has_feature("web"):
+		var js := Engine.get_singleton("JavaScript")
+		if js != null:
+			js.eval('''
+				if (typeof screen !== "undefined" && screen.orientation) {
+					screen.orientation.lock("landscape").catch(function() {});
+				}
+			''')
 
 func _setup_touch_controls() -> void:
 	var ui_layer := CanvasLayer.new()
@@ -118,6 +168,7 @@ func _setup_touch_controls() -> void:
 
 	var act_btn := _make_touch_button("ACT", Vector2(_viewport_size.x - btn_margin - btn_size, btn_y_start))
 	act_btn.modulate = Color(0.2, 0.6, 0.3, 0.8)
+	act_btn.mouse_filter = Control.MOUSE_FILTER_PASS
 	touch_container.add_child(act_btn)
 	touch_action_buttons.append(act_btn)
 	primary_btn_node = act_btn
@@ -170,18 +221,18 @@ func _on_menu_viewport_resized() -> void:
 	if is_instance_valid(primary_btn_node):
 		primary_btn_node.position = Vector2(_viewport_size.x - 110, _viewport_size.y - 110)
 
-func _unhandled_input(event: InputEvent) -> void:
+func _gui_input(event: InputEvent) -> void:
 	if not _touch_enabled:
 		return
 	if event is InputEventScreenTouch:
-		var pos = event.position
-		var pressed = event.pressed
+		var pos: Vector2 = event.position
+		var pressed: bool = event.pressed
 
 		# Check joystick
 		if is_instance_valid(touch_joystick):
-			var joy_global = touch_joystick.global_position
-			var joy_size = touch_joystick.size
-			var in_joystick = pos.x >= joy_global.x and pos.x <= joy_global.x + joy_size.x and pos.y >= joy_global.y and pos.y <= joy_global.y + joy_size.y
+			var joy_global: Vector2 = touch_joystick.global_position
+			var joy_size: Vector2 = touch_joystick.size
+			var in_joystick: bool = pos.x >= joy_global.x and pos.x <= joy_global.x + joy_size.x and pos.y >= joy_global.y and pos.y <= joy_global.y + joy_size.y
 			if pressed and in_joystick:
 				joystick_active = true
 				joystick_center = Vector2(joy_global.x + joy_size.x * 0.5, joy_global.y + joy_size.y * 0.5)
@@ -193,18 +244,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		if pressed:
 			for btn in touch_action_buttons:
 				if is_instance_valid(btn):
-					var btn_global = btn.global_position
-					var btn_size = btn.size
+					var btn_global: Vector2 = btn.global_position
+					var btn_size: Vector2 = btn.size
 					if pos.x >= btn_global.x and pos.x <= btn_global.x + btn_size.x and pos.y >= btn_global.y and pos.y <= btn_global.y + btn_size.y:
 						if btn == primary_btn_node:
 							_start_new_game()
 						break
 	elif event is InputEventScreenDrag:
 		if joystick_active and is_instance_valid(touch_joystick) and is_instance_valid(joystick_knob):
-			var pos = event.position
-			var offset = pos - joystick_center
-			var distance = offset.length()
-			var max_distance = 50.0
+			var pos: Vector2 = event.position
+			var offset: Vector2 = pos - joystick_center
+			var distance: float = offset.length()
+			var max_distance: float = 50.0
 			if distance > max_distance:
 				offset = offset.normalized() * max_distance
 			joystick_knob.position = Vector2(45, 45) + offset
