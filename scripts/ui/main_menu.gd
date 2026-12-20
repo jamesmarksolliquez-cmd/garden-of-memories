@@ -9,10 +9,15 @@ const LEAF := Color("#4c7557")
 const CREAM := Color("#f8f2e2")
 var background: TextureRect
 var motion_clock := 0.0
+var _gate_active := false
+var _gate: Control
 
 func _ready() -> void:
-	AudioManager.play_music("menu")
 	_build_menu()
+	if OS.has_feature("web"):
+		_build_audio_gate()
+	else:
+		AudioManager.play_music("menu")
 
 func _process(delta: float) -> void:
 	motion_clock += delta
@@ -137,8 +142,94 @@ func _continue_game() -> void:
 		return
 	get_tree().change_scene_to_file(GARDEN_SCENE)
 
+func _input(event: InputEvent) -> void:
+	if not _gate_active:
+		return
+	if (event is InputEventMouseButton or event is InputEventScreenTouch) and event.pressed:
+		_start_gate()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventKey and event.pressed and not event.echo and (event.keycode == KEY_ENTER or event.keycode == KEY_SPACE):
+		_start_gate()
+		get_viewport().set_input_as_handled()
+
+func _build_audio_gate() -> void:
+	_gate_active = true
+	var gate := Control.new()
+	gate.name = "AudioGate"
+	gate.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	gate.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(gate)
+	_gate = gate
+
+	var dim := ColorRect.new()
+	dim.color = Color(0.07, 0.13, 0.10, 0.62)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	gate.add_child(dim)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	gate.add_child(center)
+
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(420, 0)
+	var style := StyleBoxFlat.new()
+	style.bg_color = CREAM
+	style.border_color = Color("#d7c8a6")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(24)
+	style.set_content_margin_all(28)
+	style.shadow_color = Color(INK, 0.35)
+	style.shadow_size = 24
+	card.add_theme_stylebox_override("panel", style)
+	center.add_child(card)
+
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 10)
+	card.add_child(column)
+
+	var title := Label.new()
+	title.text = "Click to Start"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 30)
+	title.add_theme_color_override("font_color", INK)
+	column.add_child(title)
+
+	var subtitle := Label.new()
+	subtitle.text = "Enable sound to hear the garden soundtrack"
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	subtitle.add_theme_font_size_override("font_size", 14)
+	subtitle.add_theme_color_override("font_color", Color("#6a7f64"))
+	column.add_child(subtitle)
+
+	var spacer := Control.new()
+	spacer.custom_minimum_size.y = 6
+	column.add_child(spacer)
+
+	var start := _button("Start", _start_gate, LEAF)
+	start.custom_minimum_size = Vector2(240, 50)
+	start.add_theme_font_size_override("font_size", 18)
+	column.add_child(start)
+
+	var note := Label.new()
+	note.text = "Click or press Enter anywhere"
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.add_theme_font_size_override("font_size", 12)
+	note.add_theme_color_override("font_color", Color("#71806d"))
+	column.add_child(note)
+
+func _start_gate() -> void:
+	if not _gate_active:
+		return
+	_gate_active = false
+	if is_instance_valid(_gate):
+		_gate.queue_free()
+	_gate = null
+	AudioManager.start_audio()
+
 func _show_settings() -> void:
-	var window := _open_window("Garden Settings", Vector2i(500, 520))
+	var window := _open_window("Garden Settings", Vector2i(520, 680))
 	var content := _window_content(window)
 	var text := Label.new()
 	text.text = "Controls: WASD or arrow keys to walk, E to interact, Alt+Enter to toggle fullscreen."
@@ -146,6 +237,14 @@ func _show_settings() -> void:
 	content.add_child(text)
 	_add_slider(content, "Music", "music_volume")
 	_add_slider(content, "Sound effects", "sfx_volume")
+	_add_slider(content, "Master", "master_volume")
+	var mute := CheckButton.new()
+	mute.text = "Mute all audio"
+	mute.button_pressed = bool(GameState.settings.get("muted", false))
+	for c_key in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
+		mute.add_theme_color_override(c_key, INK)
+	mute.toggled.connect(func(value: bool) -> void: GameState.set_setting("muted", value))
+	content.add_child(mute)
 	content.add_child(_settings_label("Display mode"))
 	pending_display_mode = str(GameState.settings.get("display_mode", "windowed"))
 	pending_resolution = str(GameState.settings.get("resolution", "1280x720"))

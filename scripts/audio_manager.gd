@@ -27,24 +27,31 @@ var sfx_player: AudioStreamPlayer
 var current_theme := ""
 var _sfx_cache: Dictionary = {}
 var _audio_unlocked := false
+var _audio_ready := false
 
 func _ready() -> void:
-	_ensure_audio_buses()
 	set_process_input(true)
+	GameState._apply_settings()
+
+func _ensure_audio_ready() -> void:
+	if _audio_ready:
+		return
+	_ensure_audio_buses()
 	music_player = AudioStreamPlayer.new()
 	music_player.bus = "Music"
 	add_child(music_player)
 	sfx_player = AudioStreamPlayer.new()
 	sfx_player.bus = "SFX"
 	add_child(sfx_player)
-	GameState._apply_settings()
+	GameState._apply_audio_settings()
+	_audio_ready = true
 
 func _ensure_audio_buses() -> void:
 	for bus_name in ["Music", "SFX"]:
 		if AudioServer.get_bus_index(bus_name) >= 0:
 			continue
-		AudioServer.add_bus(-1)
-		var bus_index := AudioServer.get_bus_count() - 1
+		var bus_index := AudioServer.bus_count
+		AudioServer.bus_count = bus_index + 1
 		AudioServer.set_bus_name(bus_index, bus_name)
 		AudioServer.set_bus_send(bus_index, "Master")
 
@@ -53,19 +60,26 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton or event is InputEventKey or event is InputEventScreenTouch:
 		_audio_unlocked = true
-		call_deferred("_unlock_audio")
+		call_deferred("unlock_audio")
 
-func _unlock_audio() -> void:
-	if not _is_main_menu():
+func unlock_audio() -> void:
+	if _audio_unlocked and _audio_ready and music_player != null and music_player.playing:
 		return
-	var path := str(MUSIC_PATHS.get("menu", MUSIC_PATHS.menu))
-	var stream := load(path) as AudioStreamWAV
-	if stream == null:
-		push_error("Could not load music track: " + path)
-		return
-	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	music_player.stream = stream
-	music_player.play()
+	_audio_unlocked = true
+	_ensure_audio_ready()
+	if _is_main_menu():
+		_play_theme("menu")
+	elif current_theme != "" and (music_player == null or not music_player.playing):
+		_play_theme(current_theme)
+
+func start_audio() -> void:
+	_audio_unlocked = true
+	_ensure_audio_ready()
+	if _is_main_menu():
+		if current_theme != "menu" or music_player == null or not music_player.playing:
+			_play_theme("menu")
+	elif current_theme != "" and (music_player == null or not music_player.playing):
+		_play_theme(current_theme)
 
 func _is_main_menu() -> bool:
 	var scene := get_tree().current_scene
@@ -76,9 +90,7 @@ func _is_main_menu() -> bool:
 		return false
 	return str(script.resource_path).ends_with("scripts/ui/main_menu.gd")
 
-func play_music(theme: String) -> void:
-	if current_theme == theme and music_player.playing:
-		return
+func _play_theme(theme: String) -> void:
 	var path := str(MUSIC_PATHS.get(theme, MUSIC_PATHS.menu))
 	var stream := load(path) as AudioStreamWAV
 	if stream == null:
@@ -89,10 +101,17 @@ func play_music(theme: String) -> void:
 	current_theme = theme
 	music_player.play()
 
+func play_music(theme: String) -> void:
+	_ensure_audio_ready()
+	if current_theme == theme and music_player.playing:
+		return
+	_play_theme(theme)
+
 func play_sfx(effect: String) -> void:
 	var path := str(SFX_PATHS.get(effect, ""))
 	if path.is_empty():
 		return
+	_ensure_audio_ready()
 	var stream: AudioStream = _sfx_cache.get(effect, null)
 	if stream == null:
 		stream = load(path) as AudioStream

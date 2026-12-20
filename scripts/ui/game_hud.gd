@@ -1473,6 +1473,14 @@ func open_settings() -> void:
 	modal_body.add_child(_label("Controls: WASD or Arrow keys to move · E to interact · Alt+Enter toggles fullscreen.", 13, DARK_GREEN))
 	_add_slider("Music volume", "music_volume")
 	_add_slider("Sound effects", "sfx_volume")
+	_add_slider("Master volume", "master_volume")
+	var mute := CheckButton.new()
+	mute.text = "Mute all audio"
+	mute.button_pressed = bool(GameState.settings.get("muted", false))
+	for c_key in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
+		mute.add_theme_color_override(c_key, INK)
+	mute.toggled.connect(func(value: bool) -> void: GameState.set_setting("muted", value))
+	modal_body.add_child(mute)
 	modal_body.add_child(HSeparator.new())
 	modal_body.add_child(_label("Display Options", 17, INK))
 	pending_display_mode = str(GameState.settings.get("display_mode", "windowed"))

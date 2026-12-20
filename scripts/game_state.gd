@@ -144,6 +144,8 @@ var mara_request_done := false
 var settings := {
 	"music_volume": 0.75,
 	"sfx_volume": 0.85,
+	"master_volume": 0.8,
+	"muted": false,
 	"fullscreen": false,
 	"display_mode": "windowed",
 	"resolution": "1280x720",
@@ -1899,9 +1901,19 @@ func _apply_settings() -> void:
 			if parts.size() == 2:
 				DisplayServer.window_set_size(Vector2i(int(parts[0]), int(parts[1])))
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if bool(settings.get("vsync", true)) else DisplayServer.VSYNC_DISABLED)
+	_apply_audio_settings()
+
+func _apply_audio_settings() -> void:
+	var master_index := AudioServer.get_bus_index("Master")
+	if master_index >= 0:
+		var master_volume := clampf(float(settings.get("master_volume", 0.8)), 0.0, 1.0)
+		_apply_bus_level(master_index, master_volume, bool(settings.get("muted", false)))
 	for pair in [["Music", "music_volume"], ["SFX", "sfx_volume"]]:
 		var bus_index := AudioServer.get_bus_index(str(pair[0]))
 		if bus_index >= 0:
 			var volume := clampf(float(settings.get(pair[1], 0.8)), 0.0, 1.0)
-			AudioServer.set_bus_mute(bus_index, volume <= 0.001)
-			AudioServer.set_bus_volume_db(bus_index, linear_to_db(maxf(volume, 0.001)))
+			_apply_bus_level(bus_index, volume, false)
+
+func _apply_bus_level(bus_index: int, volume: float, force_mute: bool) -> void:
+	AudioServer.set_bus_mute(bus_index, force_mute or volume <= 0.001)
+	AudioServer.set_bus_volume_db(bus_index, linear_to_db(maxf(volume, 0.001)))
