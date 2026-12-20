@@ -138,6 +138,8 @@ var joystick_active: bool = false
 var joystick_direction: Vector2 = Vector2.ZERO
 var touch_action_buttons: Array[Control] = []
 var _touch_enabled: bool = false
+var has_gamepad: bool = false
+var gamepad_deadzone: float = 0.35
 var joystick_bg_node: Control
 var interact_btn_node: Control
 var action_btn_node: Control
@@ -939,6 +941,13 @@ func _ready() -> void:
 	is_touch_device = OS.has_feature("mobile") or OS.has_feature("web") or OS.has_feature("android") or OS.has_feature("ios")
 	_touch_enabled = is_mobile and is_touch_device
 
+	# --- Detect gamepad / controller ---
+	has_gamepad = Input.get_connected_joypads().size() > 0
+
+	# --- Full screen for landscape on mobile ---
+	if _touch_enabled and _viewport_size.x > _viewport_size.y:
+		get_tree().root.fullscreen = true
+
 	# --- Responsive camera zoom ---
 	# With canvas_items stretch mode, viewport = window size.
 	# Camera zoom scales how much of the world is visible.
@@ -1003,6 +1012,10 @@ func _on_viewport_resized() -> void:
 	_player_zoom_update()
 	_update_orientation_overlay_visibility()
 	_reposition_touch_controls()
+
+	# --- Full screen for landscape on mobile ---
+	if _touch_enabled and _viewport_size.x > _viewport_size.y:
+		get_tree().root.fullscreen = true
 
 func _request_landscape_orientation() -> void:
 	if not _touch_enabled:
@@ -1148,7 +1161,34 @@ func _setup_touch_input(container: Control) -> void:
 	# Store container reference for touch handling
 	pass
 
+func _toggle_touch_visibility(visible: bool) -> void:
+	# Find the touch controls CanvasLayer and show/hide it
+	for child in get_children():
+		if child is CanvasLayer and child.layer == 60:
+			child.visible = visible
+			return
+	# Fallback: check if touch_container exists
+	if is_instance_valid(touch_joystick):
+		touch_joystick.visible = visible
+
 func _update_touch_controls(delta: float) -> void:
+	# If gamepad is connected and no touch input is active, use controller
+	if has_gamepad and not joystick_active:
+		var pad_id := Input.get_connected_joypads()[0]
+		var gx := Input.get_joy_axis(pad_id, JOY_AXIS_LEFT_X)
+		var gy := Input.get_joy_axis(pad_id, JOY_AXIS_LEFT_Y)
+		if absf(gx) < gamepad_deadzone:
+			gx = 0.0
+		if absf(gy) < gamepad_deadzone:
+			gy = 0.0
+		var dir := Vector2(gx, gy)
+		if dir.length_squared() > 0.001:
+			dir = dir.normalized()
+			player_movement_input(dir)
+		else:
+			player_movement_input(Vector2.ZERO)
+		return
+
 	if not _touch_enabled or not is_instance_valid(touch_joystick):
 		return
 
@@ -1187,6 +1227,21 @@ func player_movement_input(dir: Vector2) -> void:
 
 func _process(delta: float) -> void:
 	anim_clock += delta
+
+	# --- Gamepad connection monitoring ---
+	var pads := Input.get_connected_joypads()
+	var gamepad_connected := pads.size() > 0
+	if gamepad_connected != has_gamepad:
+		has_gamepad = gamepad_connected
+		if has_gamepad and _touch_enabled:
+			# Hide touch controls when gamepad is connected
+			_touch_enabled = false
+			_toggle_touch_visibility(false)
+		elif not has_gamepad and is_mobile and is_touch_device:
+			# Restore touch controls when gamepad disconnects
+			_touch_enabled = true
+			_toggle_touch_visibility(true)
+
 	if is_instance_valid(creek_ripples):
 		creek_ripples.position.x = 960.0 + sin(anim_clock * 1.1) * 18.0
 		creek_ripples.modulate.a = 0.65 + sin(anim_clock * 2.2) * 0.15
