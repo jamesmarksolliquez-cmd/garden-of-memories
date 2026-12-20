@@ -1454,6 +1454,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _touch_enabled and event is InputEventScreenDrag:
 		_handle_touch_drag(event as InputEventScreenDrag)
 		return
+	if _touch_enabled and event is InputEventMouseButton:
+		_handle_mouse_button(event as InputEventMouseButton)
+		return
+	if _touch_enabled and event is InputEventMouseMotion:
+		_handle_mouse_motion(event as InputEventMouseMotion)
+		return
 
 func _interact_at_world_click(click_pos: Vector2) -> void:
 	if is_transitioning or is_refilling_creek:
@@ -1504,6 +1510,40 @@ func _handle_touch_drag(event: InputEventScreenDrag) -> void:
 		return
 	_update_joystick_knob(event.position)
 
+func _handle_mouse_button(event: InputEventMouseButton) -> void:
+	if not _touch_enabled:
+		return
+	var pos := event.position
+	var pressed := event.pressed
+
+	if pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		# Check joystick area
+		if is_instance_valid(touch_joystick):
+			var joy_global := touch_joystick.global_position
+			var joy_size := touch_joystick.size
+			var in_joystick := pos.x >= joy_global.x and pos.x <= joy_global.x + joy_size.x and pos.y >= joy_global.y and pos.y <= joy_global.y + joy_size.y
+			if in_joystick:
+				joystick_active = true
+				joystick_center = Vector2(joy_global.x + joy_size.x * 0.5, joy_global.y + joy_size.y * 0.5)
+				_update_joystick_knob(pos)
+		# Check action buttons
+		for btn in touch_action_buttons:
+			if is_instance_valid(btn):
+				var btn_global := btn.global_position
+				var btn_size := btn.size
+				if pos.x >= btn_global.x and pos.x <= btn_global.x + btn_size.x and pos.y >= btn_global.y and pos.y <= btn_global.y + btn_size.y:
+					_handle_touch_button(btn)
+					break
+	elif not pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		joystick_active = false
+		joystick_direction = Vector2.ZERO
+		_reset_joystick_knob()
+
+func _handle_mouse_motion(event: InputEventMouseMotion) -> void:
+	if not _touch_enabled or not joystick_active:
+		return
+	_update_joystick_knob(event.position)
+
 func _update_joystick_knob(pos: Vector2) -> void:
 	if not is_instance_valid(joystick_knob):
 		return
@@ -1512,12 +1552,13 @@ func _update_joystick_knob(pos: Vector2) -> void:
 	var max_distance := 50.0
 	if distance > max_distance:
 		offset = offset.normalized() * max_distance
-	joystick_knob.position = offset + Vector2(-30, -30)
+	# Knob position relative to joystick node (center at 80,80, knob is 70x70 so half is 35)
+	joystick_knob.position = Vector2(45, 45) + offset
 	joystick_direction = offset / max_distance
 
 func _reset_joystick_knob() -> void:
 	if is_instance_valid(joystick_knob):
-		joystick_knob.position = Vector2(40, 40)
+		joystick_knob.position = Vector2(45, 45)
 	joystick_direction = Vector2.ZERO
 
 func _reposition_touch_controls() -> void:
