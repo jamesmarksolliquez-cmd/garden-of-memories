@@ -124,8 +124,8 @@ var fade_layer: CanvasLayer
 var fade_rect: ColorRect
 
 # --- Responsive viewport & camera ---
-var viewport_size: Vector2 = Vector2(1280, 720)
-var camera_zoom: float = 1.0
+var _viewport_size: Vector2 = Vector2(1280, 720)
+var _camera_zoom: float = 1.0
 var is_mobile: bool = false
 var is_touch_device: bool = false
 var orientation_overlay: Control
@@ -137,7 +137,7 @@ var joystick_center: Vector2 = Vector2.ZERO
 var joystick_active: bool = false
 var joystick_direction: Vector2 = Vector2.ZERO
 var touch_action_buttons: Array[Control] = []
-var touch_enabled: bool = false
+var _touch_enabled: bool = false
 var joystick_bg_node: Control
 var interact_btn_node: Control
 var action_btn_node: Control
@@ -936,7 +936,7 @@ func _ready() -> void:
 	# --- Detect mobile / touch device ---
 	_viewport_size = get_viewport().size
 	is_mobile = _viewport_size.x <= 960 or _viewport_size.y <= 600
-	is_touch_device = Input.touchscreen_available or OS.has_touchscreen_ui()
+	is_touch_device = OS.has_feature("mobile") or OS.has_feature("web") or OS.has_feature("android") or OS.has_feature("ios")
 	_touch_enabled = is_mobile and is_touch_device
 
 	# --- Responsive camera zoom ---
@@ -1009,11 +1009,13 @@ func _request_landscape_orientation() -> void:
 		return
 	# Request landscape via JavaScript Screen Orientation API (Web only)
 	if OS.has_feature("web"):
-		JavaScript.eval('''
-			if (typeof screen !== 'undefined' && screen.orientation) {
-				screen.orientation.lock("landscape").catch(function() {});
-			}
-		''')
+		var js := Engine.get_singleton("JavaScript")
+		if js != null:
+			js.eval('''
+				if (typeof screen !== 'undefined' && screen.orientation) {
+					screen.orientation.lock("landscape").catch(function() {});
+				}
+			''')
 
 func _setup_orientation_overlay() -> void:
 	orientation_overlay = Control.new()
@@ -1030,7 +1032,6 @@ func _setup_orientation_overlay() -> void:
 	orientation_overlay.add_child(bg)
 
 	var container := VBoxContainer.new()
-	container.alignment = Container.ALIGN_CENTER
 	container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	orientation_overlay.add_child(container)
 
@@ -1365,7 +1366,7 @@ func _handle_touch_button(btn: Control) -> void:
 	if children.size() > 0:
 		var label := children[0]
 		if label is Label:
-			var txt := label.text
+			var txt: String = label.text
 			if txt == "E":
 				_interact()
 			elif txt == "A":

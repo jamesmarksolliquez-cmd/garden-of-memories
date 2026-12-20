@@ -55,7 +55,7 @@ func _ready() -> void:
 	_refresh()
 
 	# --- Mobile responsive UI scaling ---
-	var vs := get_viewport().size
+	var vs: Vector2 = get_viewport().size
 	is_mobile_ui = vs.x <= 960 or vs.y <= 600
 	if is_mobile_ui:
 		ui_scale = 0.85
@@ -480,7 +480,7 @@ func _apply_mobile_ui_scaling() -> void:
 	# Make mission labels larger on mobile
 	for child in quest_box.get_children():
 		if child is Label:
-			var sz := child.get_theme_font_size_override("font_size")
+			var sz: float = child.get_theme_font_size_override("font_size")
 			if sz > 0:
 				child.add_theme_font_size_override("font_size", int(sz * 1.15))
 
