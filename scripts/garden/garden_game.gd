@@ -1001,7 +1001,6 @@ func _on_viewport_resized() -> void:
 	if _touch_enabled:
 		_camera_zoom = max(_camera_zoom, 0.55)
 	_player_zoom_update()
-	_is_landscape := _viewport_size.x > _viewport_size.y
 	_update_orientation_overlay_visibility()
 	_reposition_touch_controls()
 
