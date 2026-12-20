@@ -1124,7 +1124,17 @@ func _setup_touch_controls() -> void:
 	joystick_bg.size = Vector2(joystick_size, joystick_size)
 	joystick_bg.position = Vector2(80, _viewport_size.y - 80 - joystick_size)
 	joystick_bg.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	joystick_bg.modulate = Color(0, 0, 0, 0.5)
+
+	# Visible circular joystick base
+	var bg_style := StyleBoxFlat.new()
+	bg_style.bg_color = Color(0.15, 0.2, 0.18, 0.7)
+	bg_style.border_width = Vector2(2, 2)
+	bg_style.border_color = Color(0.4, 0.5, 0.45, 0.9)
+	bg_style.corner_radius_top_left = joystick_size * 0.5
+	bg_style.corner_radius_top_right = joystick_size * 0.5
+	bg_style.corner_radius_bottom_left = joystick_size * 0.5
+	bg_style.corner_radius_bottom_right = joystick_size * 0.5
+	joystick_bg.add_theme_stylebox_override("normal", bg_style)
 	touch_container.add_child(joystick_bg)
 	joystick_bg_node = joystick_bg
 
@@ -1133,6 +1143,7 @@ func _setup_touch_controls() -> void:
 	joystick.size = Vector2(joystick_size, joystick_size)
 	joystick.position = Vector2(80, _viewport_size.y - 80 - joystick_size)
 	joystick.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	joystick.mouse_filter = Control.MOUSE_FILTER_PASS
 	touch_joystick = joystick
 	touch_container.add_child(joystick)
 
@@ -1140,7 +1151,17 @@ func _setup_touch_controls() -> void:
 	knob.name = "JoystickKnob"
 	knob.size = Vector2(70, 70)
 	knob.position = Vector2(45, 45)
-	knob.modulate = Color(1, 1, 1, 0.7)
+
+	# Visible circular joystick thumb
+	var knob_style := StyleBoxFlat.new()
+	knob_style.bg_color = Color(0.9, 0.9, 0.9, 0.8)
+	knob_style.border_width = Vector2(2, 2)
+	knob_style.border_color = Color(1, 1, 1, 1.0)
+	knob_style.corner_radius_top_left = 35
+	knob_style.corner_radius_top_right = 35
+	knob_style.corner_radius_bottom_left = 35
+	knob_style.corner_radius_bottom_right = 35
+	knob.add_theme_stylebox_override("normal", knob_style)
 	touch_joystick.add_child(knob)
 	joystick_knob = knob
 
@@ -1183,8 +1204,28 @@ func _make_touch_button(label: String, pos: Vector2) -> Control:
 	var btn := Control.new()
 	btn.size = Vector2(70, 70)
 	btn.position = pos
-	btn.modulate = Color(1, 1, 1, 0.5)
 	btn.mouse_filter = Control.MOUSE_FILTER_STOP
+
+	# Visible circular button background
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.2, 0.3, 0.25, 0.85)
+	style.border_width = Vector2(2, 2)
+	style.border_color = Color(0.5, 0.6, 0.5, 1.0)
+	style.corner_radius_top_left = 35
+	style.corner_radius_top_right = 35
+	style.corner_radius_bottom_left = 35
+	style.corner_radius_bottom_right = 35
+	btn.add_theme_stylebox_override("normal", style)
+
+	var pressed_style := StyleBoxFlat.new()
+	pressed_style.bg_color = Color(0.3, 0.45, 0.35, 1.0)
+	pressed_style.border_width = Vector2(2, 2)
+	pressed_style.border_color = Color(0.8, 0.9, 0.8, 1.0)
+	pressed_style.corner_radius_top_left = 35
+	pressed_style.corner_radius_top_right = 35
+	pressed_style.corner_radius_bottom_left = 35
+	pressed_style.corner_radius_bottom_right = 35
+	btn.add_theme_stylebox_override("pressed", pressed_style)
 
 	var label_node := Label.new()
 	label_node.text = label
